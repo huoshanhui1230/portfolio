@@ -2,213 +2,558 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>杨子豪｜个人项目作品总集</title>
-<meta name="description" content="杨子豪（Zihao Yang）个人项目作品总集：人机交互、可用性工程、跨端前端开发与智能设备验证。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>杨子豪作品集</title>
+<meta name="description" content="杨子豪的个人项目作品集：移动交互与前端开发、智能硬件、产品与视觉设计、用户研究与图像融合评测。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>{const f=document.createElement('link');f.rel='stylesheet';f.media='print';f.onload=()=>{f.media='all'};f.href='https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap';document.head.append(f)}</script>
 <style>
-  :root {
-    --bar-h: 52px;
-    --bg: #E8ECE8;
-    --bar-bg: #112F29;
-    --bar-fg: #EDF5EE;
-    --mint: #BFE9BC;
-  }
-  * { box-sizing: border-box; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg);
-    color: #18362F;
-    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
-    min-height: 100vh;
-  }
-  .topbar {
-    position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h);
-    background: var(--bar-bg); color: var(--bar-fg);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 18px; z-index: 100;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.16);
-    gap: 12px;
-  }
-  .brand {
-    font-size: 14px; font-weight: 700; white-space: nowrap;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .brand small { font-weight: 400; color: #B8D4C7; font-size: 12px; }
-  .controls {
-    display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
-  }
-  .tb-btn {
-    background: rgba(255,255,255,0.11); color: #fff; border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 6px; padding: 6px 12px; font-size: 13px; font-weight: 600;
-    cursor: pointer; text-decoration: none; white-space: nowrap;
-    transition: background 0.15s ease, transform 0.1s ease;
-    display: inline-flex; align-items: center; gap: 5px;
-  }
-  .tb-btn:hover { background: rgba(255,255,255,0.22); }
-  .tb-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .tb-btn.primary { background: var(--mint); color: #112F29; border-color: var(--mint); }
-  .tb-btn.primary:hover { background: #D2F3D0; }
-  .counter {
-    font-size: 13px; color: #DCEBE0; min-width: 62px; text-align: center; font-variant-numeric: tabular-nums;
-  }
-  .stage {
-    padding-top: calc(var(--bar-h) + 18px);
-    padding-bottom: 28px;
-    display: flex; flex-direction: column; align-items: center;
-    gap: 24px;
-    min-height: 100vh;
-  }
-  body.mode-slide .stage {
-    justify-content: center;
-    padding-top: calc(var(--bar-h) + 12px);
-    padding-bottom: 16px;
-  }
-  .slide-slot {
-    position: relative;
-    box-shadow: 0 10px 34px rgba(17, 47, 41, 0.16);
-    border-radius: 6px;
-    overflow: hidden;
-    background: #F7F6F1;
-  }
-  body.mode-slide .slide-slot { display: none; }
-  body.mode-slide .slide-slot.active { display: block; }
-  .board {
-    transform-origin: top left;
-  }
-  .nav-btn {
-    transition: filter 0.15s ease, transform 0.1s ease;
-  }
-  .nav-btn:hover {
-    filter: brightness(0.93);
-  }
-  @media (max-width: 760px) {
-    .brand small { display: none; }
-    .hide-sm { display: none; }
-    .topbar { padding: 0 10px; }
-    .tb-btn { padding: 5px 8px; font-size: 12px; }
-  }
+/* VOICE  hushed occasion: a personal monograph where the work and its evidence do the talking
+   IDEA   a printed design monograph: each work mounted as a plate on concrete board, a margin column of museum labels, verified figures marked with a yellow highlighter
+   PICTURE first screen: a gallery wall of five mounted plates, one per featured work, each a door into its case
+   COLOUR white ground, ink #141414, concrete #ebeae6 wall and boards, safety yellow #ffe14d only on verified figures; night #121211 with #1e1d1b boards
+   TYPE   Noto Sans SC 900/700/400 for Chinese, Hanken Grotesk for Latin, names and figures
+   LAYOUT laptop: name and statement across the top, plate wall beneath, each case = label column + main column; phone: one column, the wall becomes an index list */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121211);--ink:light-dark(#141414,#ecebe6);--mute:light-dark(#5d5c57,#a7a69f);--rule:light-dark(#dcdbd5,#302f2c);--board:light-dark(#ebeae6,#1e1d1b);--mount:light-dark(#fff,#2a2927);--hl:light-dark(#ffe14d,#f0d23c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Hanken Grotesk","Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,dl,dd,figure,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+a:focus-visible,[tabindex]:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.hl{background:var(--hl);color:#141414;padding:0 .12em}
+.cap{font-size:13.5px;line-height:1.6;color:var(--mute)}
+.nb{display:inline-block;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body class="mode-slide">
-  <header class="topbar">
-    <div class="brand">
-      <span>杨子豪 · 作品总集</span>
-      <small id="slideTitle">封面</small>
-    </div>
-    <div class="controls">
-      <button class="tb-btn" id="btnPrev" title="上一页 (←)">‹ 上一页</button>
-      <span class="counter" id="pageCounter">01 / 16</span>
-      <button class="tb-btn" id="btnNext" title="下一页 (→)">下一页 ›</button>
-      <button class="tb-btn" id="btnIndex">目录</button>
-      <button class="tb-btn hide-sm" id="btnMode">长页浏览</button>
-      <a class="tb-btn primary" href="Zihao_Yang_Portfolio.pdf" download="杨子豪_个人项目作品总集.pdf" target="_blank" rel="noopener">下载 PDF</a>
-    </div>
-  </header>
-  <main class="stage" id="stage">
-    <div class="slide-slot" data-index="0" data-key="cover" id="cover"><section class="board" style="position:relative;width:1280px;height:800px;background:#112F29;overflow:hidden;"><div style="position:absolute;left:65px;top:52px;width:684px;font-size:23px;line-height:33px;font-weight:700;color:#BFE9BC;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪   /   ZIHAO YANG</div><div style="position:absolute;left:60px;top:138px;width:629px;font-size:84px;line-height:108px;font-weight:700;color:#FFFFFF;text-align:left;white-space:pre-wrap;word-break:break-word;">个人项目<br>作品总集</div><div style="position:absolute;left:67px;top:388px;width:569px;font-size:21px;line-height:34px;font-weight:400;color:#DCEBE0;text-align:left;white-space:pre-wrap;word-break:break-word;">悉尼大学计算机科学硕士 · 人机交互方向</div><div style="position:absolute;left:67px;top:456px;width:542px;font-size:22px;line-height:36px;font-weight:400;color:#DCEBE0;text-align:left;white-space:pre-wrap;word-break:break-word;">从用户在哪一步停下来，到设备什么时候该提醒人，<br>再到如何复核模型结果。这里记录我的设计选择，以<br>及检验它们的过程。</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:67px;top:626px;width:176px;height:48px;background:#BFE9BC;color:#112F29;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">浏览项目目录</a><a class="nav-btn" href="https://github.com/huoshanhui1230" target="_blank" rel="noopener noreferrer" style="position:absolute;left:257px;top:626px;width:150px;height:48px;background:#2F5047;color:#FFFFFF;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">GitHub 主页</a><a class="nav-btn" href="mailto:zihao.yang1@outlook.com" style="position:absolute;left:67px;top:688px;width:340px;height:42px;background:#1E4239;color:#DCEBE0;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">zihao.yang1@outlook.com</a><div style="position:absolute;left:660px;top:0px;width:620px;height:800px;background:#E2ECE0;"></div><img src="assets/media/plant_cover.jpg" alt="PlantCare 实物与盆栽" loading="eager" style="position:absolute;left:680px;top:23px;width:580px;height:502px;object-fit:cover;object-position:center;display:block;" /><div style="position:absolute;left:680px;top:536px;width:569px;font-size:16px;line-height:24px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">PlantCare   /   双传感器盆栽实机</div><img src="assets/media/fusion_triptych.jpg" alt="街景的红外输入、可见光输入与融合输出" loading="eager" style="position:absolute;left:680px;top:586px;width:580px;height:157px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:680px;top:752px;width:569px;font-size:16px;line-height:24px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">图像融合   /   同一街景的三组图像</div></section></div><div class="slide-slot" data-index="1" data-key="index" id="index"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">作品导览</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">选择一个项目</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">前五项为核心代表作（前四项与简历主线一一对应），右侧为拓展与补充项目。点击项目名可直达对应案例。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:222px;width:562px;font-size:16px;line-height:22px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">核心代表作</div><div style="position:absolute;left:648px;top:222px;width:562px;font-size:16px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">拓展与补充项目</div><a class="nav-btn internal-link" href="#xunlu" style="position:absolute;left:58px;top:256px;width:246px;height:38px;background:#112F29;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">训录</a><div style="position:absolute;left:316px;top:264px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">移动交互与跨端开发 · P03–04</div><div style="position:absolute;left:58px;top:302px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">把组间单手记录做成可离线恢复的训练会话。</div><div style="position:absolute;left:58px;top:336px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#plant" style="position:absolute;left:58px;top:350px;width:246px;height:38px;background:#112F29;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">PlantCare</a><div style="position:absolute;left:316px;top:358px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">实体交互与智能设备 · P05–06</div><div style="position:absolute;left:58px;top:396px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">以 R7 精简方案与延迟复测，决定何时提醒与确认。</div><div style="position:absolute;left:58px;top:430px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#veggie" style="position:absolute;left:58px;top:444px;width:246px;height:38px;background:#112F29;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">蔬菜摄入记录</a><div style="position:absolute;left:316px;top:452px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">用户研究与体验改版 · P07–08</div><div style="position:absolute;left:58px;top:490px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">从晚餐纠错（SEQ 4.6/7）定位全天总量的反馈问题。</div><div style="position:absolute;left:58px;top:524px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#fusion" style="position:absolute;left:58px;top:538px;width:246px;height:38px;background:#112F29;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">红外与可见光图像融合</a><div style="position:absolute;left:316px;top:546px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">计算机视觉评估 · P09</div><div style="position:absolute;left:58px;top:584px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">结合街景局部细节与六项指标权衡复核融合输出。</div><div style="position:absolute;left:58px;top:618px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#yiqia" style="position:absolute;left:58px;top:632px;width:246px;height:38px;background:#112F29;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">一起恰</a><div style="position:absolute;left:316px;top:640px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">产品规则与状态设计 · P10–11</div><div style="position:absolute;left:58px;top:678px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">把群聊里的表态、候补和改期写成清晰的状态规则。</div><a class="nav-btn internal-link" href="#film" style="position:absolute;left:648px;top:256px;width:246px;height:38px;background:#365B5A;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">电影类型与票房</a><div style="position:absolute;left:906px;top:264px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">可视分析 · P12</div><div style="position:absolute;left:648px;top:302px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">结合 D3.js 交互动画、Tableau 与相似网络多视角分析。</div><div style="position:absolute;left:648px;top:336px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#choice" style="position:absolute;left:648px;top:350px;width:246px;height:38px;background:#365B5A;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">Make Your Choice</a><div style="position:absolute;left:906px;top:358px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">公共空间交互 · P13</div><div style="position:absolute;left:648px;top:396px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">用纸板原型和校园地图两轮迭代检验空间与导航。</div><div style="position:absolute;left:648px;top:430px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#muzika" style="position:absolute;left:648px;top:444px;width:246px;height:38px;background:#365B5A;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">TheMUZIKA</a><div style="position:absolute;left:906px;top:452px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">响应式前端原型 · P14</div><div style="position:absolute;left:648px;top:490px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">让原创音乐在桌面和手机上都能浏览、试听与校验注册。</div><div style="position:absolute;left:648px;top:524px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#studies" style="position:absolute;left:648px;top:538px;width:246px;height:38px;background:#365B5A;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">算法、数据库与工程</a><div style="position:absolute;left:906px;top:546px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">模型对照 · 数据库 · 仿真 · P15</div><div style="position:absolute;left:648px;top:584px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">CIFAR-10 对比、汽车销售数据库与 Java 路口仿真。</div><div style="position:absolute;left:648px;top:618px;width:558px;height:1px;background:#CAD6CD;"></div><a class="nav-btn internal-link" href="#planning" style="position:absolute;left:648px;top:632px;width:246px;height:38px;background:#365B5A;color:#FFFFFF;border-radius:6px;font-size:15px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">团队规划案例</a><div style="position:absolute;left:906px;top:640px;width:316px;font-size:15px;line-height:22px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">转型验收与成本基线 · P16</div><div style="position:absolute;left:648px;top:678px;width:572px;font-size:16px;line-height:23px;font-weight:400;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">从验收维度、任务依赖到工时与成本基线的系统规划。</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     02 / 16</div><a class="nav-btn internal-link" href="#cover" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#xunlu" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="2" data-key="xunlu" id="xunlu"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">训录   /   移动交互与跨端开发   ·   角色：交互设计与前端开发</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">两组训练之间，单手也能记完一组</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">完成浅/深色核心流程与边界态 Figma 原型，并用 Vue 3、TypeScript 与 uni-app 实现底部触屏滚轮。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:231px;width:669px;height:392px;background:#E2EBED;border-radius:8px;"></div><img src="assets/media/xunlu_ui.jpg" alt="左：Figma 录入面板。右：H5 中可操作的底部三列滚轮。" loading="lazy" style="position:absolute;left:68px;top:241px;width:649px;height:372px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:634px;width:673px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">左：Figma 录入面板。右：H5 中可操作的底部三列滚轮。</div><div style="position:absolute;left:769px;top:240px;width:454px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">把动作留在拇指附近</div><div style="position:absolute;left:769px;top:280px;width:454px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">重量、次数、预留次数各占一列。滚轮和确认键<br>都在底部拇指区，单手可连续调值并完成本组。</div><div style="position:absolute;left:769px;top:423px;width:454px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">默认值从哪来</div><div style="position:absolute;left:769px;top:463px;width:454px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">重量与次数按「已采纳建议 &gt; 本次上一组 &gt; 目标<br>值」智能预填，首次记录的预留次数留空。</div><a class="nav-btn" href="https://www.figma.com/proto/EfIzYMgSHIXhznjWTUPGeJ/%E8%AE%AD%E5%BD%95-%C2%B7?node-id=83-748&amp;t=q8M5JMmOoQcffKgw-1" target="_blank" rel="noopener noreferrer" style="position:absolute;left:58px;top:675px;width:159px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">体验 Figma 原型</a><a class="nav-btn" href="https://github.com/huoshanhui1230/xunlu-workout-logger" target="_blank" rel="noopener noreferrer" style="position:absolute;left:229px;top:675px;width:132px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">查看项目源码</a><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     03 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#index" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#xunlu_state" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="3" data-key="xunlu_state" id="xunlu_state"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">训录   /   交互状态与软件验证   ·   SQLite / Vitest / fast-check / CI</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">切走以后，下一次从哪里继续？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">围绕同一个训练组，我拆分了离开应用、保存后反悔和冷启动恢复三种状态路径。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:240px;width:371px;height:226px;background:#E2EDE5;border-radius:9px;"></div><div style="position:absolute;left:81px;top:259px;width:326px;font-size:17px;line-height:25px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">录入中</div><div style="position:absolute;left:81px;top:298px;width:329px;font-size:29px;line-height:42px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">暂存待录组</div><div style="position:absolute;left:81px;top:358px;width:326px;font-size:19px;line-height:28px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">App 端用 SQLite 持久化待录组及初<br>始预填值，重开应用后先询问是否继<br>续。</div><div style="position:absolute;left:454px;top:240px;width:371px;height:226px;background:#E8EFEA;border-radius:9px;"></div><div style="position:absolute;left:477px;top:259px;width:326px;font-size:17px;line-height:25px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">刚保存</div><div style="position:absolute;left:477px;top:298px;width:329px;font-size:29px;line-height:42px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">保留撤销窗口</div><div style="position:absolute;left:477px;top:358px;width:326px;font-size:19px;line-height:28px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">最近一组可在 5 秒内撤销，撤销后自<br>动重排组次，避免留下跳号。</div><div style="position:absolute;left:850px;top:240px;width:371px;height:226px;background:#E0E9EC;border-radius:9px;"></div><div style="position:absolute;left:873px;top:259px;width:326px;font-size:17px;line-height:25px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">重开应用</div><div style="position:absolute;left:873px;top:298px;width:329px;font-size:29px;line-height:42px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">恢复录入位置</div><div style="position:absolute;left:873px;top:358px;width:326px;font-size:19px;line-height:28px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">用户选择继续后回到未完成的训练组，<br>完整保留此前的会话上下文。</div><div style="position:absolute;left:58px;top:494px;width:583px;height:98px;background:#E9EEE9;border-radius:8px;"></div><img src="assets/media/xunlu_undo.jpg" alt="H5 实录：刚保存时出现 5 秒撤销入口。" loading="lazy" style="position:absolute;left:68px;top:504px;width:563px;height:78px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:603px;width:587px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">H5 实录：刚保存时出现 5 秒撤销入口。</div><div style="position:absolute;left:686px;top:498px;width:533px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">怎样验证</div><div style="position:absolute;left:686px;top:538px;width:533px;font-size:19px;line-height:28px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">用 Vitest 覆盖回填与会话恢复，用 fast-check 验证负荷建议<br>边界；主分支通过类型检查及 H5、App 双端 CI 构建。</div><a class="nav-btn" href="https://github.com/huoshanhui1230/xunlu-workout-logger/actions/runs/43581724804" target="_blank" rel="noopener noreferrer" style="position:absolute;left:58px;top:675px;width:180px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">查看自动化构建记录</a><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     04 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#xunlu" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#plant" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="4" data-key="plant" id="plant"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">PlantCare   /   实体交互与智能设备   ·   5 人团队（方案设计、标定与实机验证）</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">盆土需要水，人也要刚好在场</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">我主导提出 R7 精简方案（移除水泵与冗余传感器），负责探头标定、故障验证与实机日志分析。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:231px;width:586px;height:392px;background:#E8ECE2;border-radius:8px;"></div><img src="assets/media/plant_device.jpg" alt="叶片为 PETG 导光罩，正面白色半球为 PIR 人体感应透镜。" loading="lazy" style="position:absolute;left:68px;top:241px;width:566px;height:372px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:634px;width:590px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">叶片为 PETG 导光罩，正面白色半球为 PIR 人体感应透镜。</div><div style="position:absolute;left:685px;top:238px;width:534px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">做减法，分开处理两种信号</div><div style="position:absolute;left:685px;top:278px;width:534px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">砍掉无法验证植物真实需求的水泵与温湿度传感器。由<br>ESP32 本地判断盆土状态，灯色与表情持续可见，仅在偏<br>干且有人靠近时播报语音。</div><div style="position:absolute;left:685px;top:434px;width:534px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">现场试用改变了说明方式</div><div style="position:absolute;left:685px;top:474px;width:534px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">超过 10 人的现场试用中，首次使用者需要口头解释才能理<br>解灯色。我据此将黄、蓝、绿三种灯色对应的操作移至手<br>册首页。</div><a class="nav-btn" href="https://github.com/huoshanhui1230/plantcare-esp32" target="_blank" rel="noopener noreferrer" style="position:absolute;left:58px;top:675px;width:207px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">查看 ESP32 源码与测试</a><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     05 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#xunlu_state" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#plant_test" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="5" data-key="plant_test" id="plant_test"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">PlantCare   /   实机验证   ·   探头定深标定、故障注入与 17.2 小时实测</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">刚浇完的局部湿度，能代表整盆土吗？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">浇水后探头附近瞬湿（首轮甚至触底 142 mV ADC 下限）。定深标定后，用延迟复测和连续有效读数确认恢复。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:234px;width:690px;height:219px;background:#ECECE3;border-radius:8px;"></div><img src="assets/media/plant_states.jpg" alt="实机灯态从左到右：检查（黄）、等待（蓝）、恢复（绿）、读数异常（熄灯）。" loading="lazy" style="position:absolute;left:68px;top:244px;width:670px;height:199px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:464px;width:694px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">实机灯态从左到右：检查（黄）、等待（蓝）、恢复（绿）、读数异常（熄灯）。</div><div style="position:absolute;left:58px;top:498px;width:694px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">本地决策与 AI 解释边界</div><div style="position:absolute;left:58px;top:538px;width:694px;font-size:19px;line-height:28px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">按键后等待 10 分钟，连续 3 轮有效读数达标才转绿；异常读数自动过滤静默。<br>Gemini 仅在状态切换时解释读数（实测 2/2 次首轮通过数值校验，耗时 4.7–<br>5.0s），校验失败即回退本地模板。</div><div style="position:absolute;left:789px;top:234px;width:433px;height:442px;background:#E4EDE5;border-radius:10px;"></div><div style="position:absolute;left:816px;top:260px;width:379px;font-size:40px;line-height:52px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">17.2 小时</div><div style="position:absolute;left:816px;top:318px;width:379px;font-size:17px;line-height:25px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">同一盆水晶花烛连续运行，无重启</div><div style="position:absolute;left:816px;top:386px;width:379px;font-size:40px;line-height:52px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">207 / 207</div><div style="position:absolute;left:816px;top:444px;width:379px;font-size:17px;line-height:25px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">5 分钟定时采样全部有效</div><div style="position:absolute;left:816px;top:512px;width:379px;font-size:40px;line-height:52px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">300 mL</div><div style="position:absolute;left:816px;top:570px;width:379px;font-size:17px;line-height:25px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">一次实测浇水在第 10 分钟确认转绿</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     06 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#plant" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#veggie" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="6" data-key="veggie" id="veggie"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">蔬菜摄入记录   /   可用性研究与改版   ·   5 人团队（用户研究与反馈交互）</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">修改一餐时，也要看得见全天总量</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">整轮形成性评估共 5 人，我独立主持其中 1 场覆盖 10 项任务的出声思考测试，并结合认知走查定位修改入口。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:230px;width:734px;height:392px;background:#E8EFDF;border-radius:8px;"></div><img src="assets/media/veggie_edit.jpg" alt="左：旧版只改单餐。右：改版把四个餐次和实时全天合计放在同一屏。" loading="lazy" style="position:absolute;left:68px;top:240px;width:714px;height:372px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:633px;width:738px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">左：旧版只改单餐。右：改版把四个餐次和实时全天合计放在同一屏。</div><div style="position:absolute;left:831px;top:238px;width:388px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">SEQ 4.6 / 7</div><div style="position:absolute;left:831px;top:278px;width:388px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">修改晚餐记录在 10 项任务中评分最低。<br>旧版只能单餐加减，修改全天总量需要删<br>除后重记。</div><div style="position:absolute;left:831px;top:424px;width:388px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">从换算直达记录</div><div style="position:absolute;left:831px;top:464px;width:388px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">在份量换算说明下新增直接记录入口，打<br>通学习到记录的跳转。整轮评估<br>UMUX-Lite 为 80/100，改版效果仍待复<br>测。</div><a class="nav-btn" href="https://www.figma.com/design/UteSkTh6WtDwnryXH1URGO/GroupComp5427?node-id=0-1&amp;t=C84MMVf1t5vlA8aa-1" target="_blank" rel="noopener noreferrer" style="position:absolute;left:58px;top:675px;width:191px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">打开 Figma 总设计稿</a><a class="nav-btn" href="https://www.figma.com/proto/UteSkTh6WtDwnryXH1URGO/GroupComp5427?page-id=0%3A1&amp;node-id=194-82&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" style="position:absolute;left:261px;top:675px;width:164px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">体验每日反馈原型</a><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     07 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#plant_test" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#veggie_feedback" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="7" data-key="veggie_feedback" id="veggie_feedback"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">蔬菜摄入记录   /   反馈设计   ·   每日摘要与次日建议原型</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">今天差一份，明天哪一餐可以补？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">我负责每日反馈与次日建议两项任务，将抽象健康建议拆为两个相连页面：先看懂今天差多少，再决定明天哪一餐补。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:231px;width:523px;height:392px;background:#E8EFDF;border-radius:8px;"></div><img src="assets/media/veggie_summary.jpg" alt="原型首屏：目标、已记录量与四餐明细同屏呈现（点击下方按钮直达此页）。" loading="lazy" style="position:absolute;left:68px;top:241px;width:503px;height:372px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:634px;width:527px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">原型首屏：目标、已记录量与四餐明细同屏呈现（点击下方按钮直达此页）。</div><div style="position:absolute;left:622px;top:246px;width:571px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">先让数字可解释</div><div style="position:absolute;left:622px;top:286px;width:571px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">当日记录为 5 份、目标为 6 份时，摘要直接对照两者。用户能<br>回看每餐贡献，也能立刻看懂还差多少。</div><div style="position:absolute;left:622px;top:422px;width:571px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">再把差额变成可选行动</div><div style="position:absolute;left:622px;top:462px;width:571px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">从摘要进入次日建议，把补足一份蔬菜落到具体餐次。读完目<br>标反馈后，由用户自主决定是否采纳。</div><a class="nav-btn" href="https://www.figma.com/proto/UteSkTh6WtDwnryXH1URGO/GroupComp5427?page-id=0%3A1&amp;node-id=194-82&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener noreferrer" style="position:absolute;left:58px;top:675px;width:164px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">体验每日反馈原型</a><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     08 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#veggie" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#fusion" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="8" data-key="fusion" id="fusion"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">红外与可见光图像融合   /   计算机视觉评估   ·   8 人团队（评测与 GDER 验证）</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">融合输出里留下了哪些街景细节？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">基于 PyTorch 承担 B1-LR DiT / TDFusion 评测与后注意力门控模块 GDER 对照验证，结合街景细节与六项指标复核结果。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:236px;width:706px;height:304px;background:#E9EEE9;border-radius:8px;"></div><img src="assets/media/fusion_triptych.jpg" alt="同一街景的红外、可见光与融合输出；局部放大对应车头热源与远处塔架轮廓。" loading="lazy" style="position:absolute;left:68px;top:246px;width:686px;height:284px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:551px;width:710px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">同一街景的红外、可见光与融合输出；局部放大对应车头热源与远处塔架轮廓。</div><div style="position:absolute;left:58px;top:582px;width:710px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">细节增强与结构保真的权衡</div><div style="position:absolute;left:58px;top:622px;width:710px;font-size:18px;line-height:27px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">相对 TDFusion 参考值，SF 提升 7.99%、QABF 提升 1.88%，但 SSIM 从 0.7200 降<br>至 0.7017。参考值基于 300 对图像，模型间优劣仍需在同一测试协议下复测。</div><div style="position:absolute;left:792px;top:234px;width:430px;height:444px;background:#E4ECEB;border-radius:10px;"></div><div style="position:absolute;left:816px;top:252px;width:386px;font-size:29px;line-height:40px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">1,050 对测试图像</div><div style="position:absolute;left:816px;top:304px;width:386px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">B1-LR DiT · 第 11 轮检查点（右列为对比参考值）</div><div style="position:absolute;left:816px;top:347px;width:382px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:816px;top:356px;width:172px;font-size:16px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">图像熵 EN</div><div style="position:absolute;left:984px;top:356px;width:114px;font-size:17px;line-height:25px;font-weight:700;color:#18362F;text-align:right;white-space:pre-wrap;word-break:break-word;">6.9956</div><div style="position:absolute;left:1102px;top:357px;width:100px;font-size:15px;line-height:23px;font-weight:700;color:#175248;text-align:right;white-space:pre-wrap;word-break:break-word;">+0.08%</div><div style="position:absolute;left:816px;top:397px;width:382px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:816px;top:406px;width:172px;font-size:16px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">空间频率 SF</div><div style="position:absolute;left:984px;top:406px;width:114px;font-size:17px;line-height:25px;font-weight:700;color:#18362F;text-align:right;white-space:pre-wrap;word-break:break-word;">15.6480</div><div style="position:absolute;left:1102px;top:407px;width:100px;font-size:15px;line-height:23px;font-weight:700;color:#175248;text-align:right;white-space:pre-wrap;word-break:break-word;">+7.99%</div><div style="position:absolute;left:816px;top:447px;width:382px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:816px;top:456px;width:172px;font-size:16px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">差异相关性 SCD</div><div style="position:absolute;left:984px;top:456px;width:114px;font-size:17px;line-height:25px;font-weight:700;color:#18362F;text-align:right;white-space:pre-wrap;word-break:break-word;">1.8284</div><div style="position:absolute;left:1102px;top:457px;width:100px;font-size:15px;line-height:23px;font-weight:700;color:#8A3B2B;text-align:right;white-space:pre-wrap;word-break:break-word;">-0.09%</div><div style="position:absolute;left:816px;top:497px;width:382px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:816px;top:506px;width:172px;font-size:16px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">视觉保真度 VIF</div><div style="position:absolute;left:984px;top:506px;width:114px;font-size:17px;line-height:25px;font-weight:700;color:#18362F;text-align:right;white-space:pre-wrap;word-break:break-word;">0.4101</div><div style="position:absolute;left:1102px;top:507px;width:100px;font-size:15px;line-height:23px;font-weight:700;color:#175248;text-align:right;white-space:pre-wrap;word-break:break-word;">+0.02%</div><div style="position:absolute;left:816px;top:547px;width:382px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:816px;top:556px;width:172px;font-size:16px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">边缘保留 QABF</div><div style="position:absolute;left:984px;top:556px;width:114px;font-size:17px;line-height:25px;font-weight:700;color:#18362F;text-align:right;white-space:pre-wrap;word-break:break-word;">0.6622</div><div style="position:absolute;left:1102px;top:557px;width:100px;font-size:15px;line-height:23px;font-weight:700;color:#175248;text-align:right;white-space:pre-wrap;word-break:break-word;">+1.88%</div><div style="position:absolute;left:816px;top:597px;width:382px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:816px;top:606px;width:172px;font-size:16px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">结构相似度 SSIM</div><div style="position:absolute;left:984px;top:606px;width:114px;font-size:17px;line-height:25px;font-weight:700;color:#18362F;text-align:right;white-space:pre-wrap;word-break:break-word;">0.7017</div><div style="position:absolute;left:1102px;top:607px;width:100px;font-size:15px;line-height:23px;font-weight:700;color:#8A3B2B;text-align:right;white-space:pre-wrap;word-break:break-word;">-2.54%</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     09 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#veggie_feedback" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#yiqia" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="9" data-key="yiqia" id="yiqia"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">一起恰   /   产品规则与原型设计   ·   方案与低保真原型</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">群里说了「我可能来」，算报名吗？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">在这份熟人群组约局产品方案中，我将表态、候补和改期拆成明确的状态规则，把群聊讨论收束为可执行计划。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:234px;width:690px;height:415px;background:#EBEBE2;border-radius:8px;"></div><img src="assets/extra/yiqia-21.jpg" alt="原方案中的三个低保真关键界面（此案例为产品规划与原型阶段，尚未上线）。" loading="lazy" style="position:absolute;left:68px;top:244px;width:670px;height:395px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:660px;width:694px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">原方案中的三个低保真关键界面（此案例为产品规划与原型阶段，尚未上线）。</div><div style="position:absolute;left:787px;top:239px;width:434px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">6 类表态，11 种状态转换</div><div style="position:absolute;left:787px;top:279px;width:434px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">明确区分不确定意向与已占名额的报名状态；<br>保留 5 分钟误触撤回窗口，再将空位自动递补<br>给候补成员。</div><div style="position:absolute;left:787px;top:424px;width:434px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">改时间或地点，要重新确认</div><div style="position:absolute;left:787px;top:464px;width:434px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">将计划状态与成员状态解耦，发生重大变更后<br>自动转为待确认并要求再次表态，统一按群组<br>时区显示时间。</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     10 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#fusion" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#yiqia_rules" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="10" data-key="yiqia_rules" id="yiqia_rules"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">一起恰   /   产品规则设计   ·   状态解耦与异常边界</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">同一场活动，每个人可以处在不同状态</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">把成员表态与整场活动的进度分开记录，才能清晰解释误触撤回、名额释放和改期后的二次确认。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:238px;width:715px;height:401px;background:#E9EEE9;border-radius:8px;"></div><img src="assets/extra/meet_evidence.jpg" alt="原始产品方案中的成员状态机与转换路径。" loading="lazy" style="position:absolute;left:68px;top:248px;width:695px;height:381px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:650px;width:719px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">原始产品方案中的成员状态机与转换路径。</div><div style="position:absolute;left:815px;top:243px;width:410px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">成员状态</div><div style="position:absolute;left:815px;top:283px;width:410px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">未表态、跟了、不跟、候补、待确认、鸽了。<br>活动开始时自动冻结表态，完整保留当时的<br>参与记录。</div><div style="position:absolute;left:815px;top:431px;width:410px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">交付范围与下一步</div><div style="position:absolute;left:815px;top:471px;width:410px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">方案定义了 5 类计划状态、核心界面、状态<br>转换与异常处理；后续需通过可用性测试验<br>证用户能否直觉理解各状态差异。</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     11 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#yiqia" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#film" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="11" data-key="film" id="film"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">电影类型与票房   /   可视分析   ·   Python / D3.js / Tableau / R (igraph)</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">票房排在前面的电影，有什么相似之处？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">通过票房榜看头部影片、类型组合看聚合分布、相似网络看多维分组，并用交互式流图追踪类型产量演化。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:234px;width:606px;height:319px;background:#E9EEE9;border-radius:8px;"></div><img src="assets/extra/film_evidence.jpg" alt="Tableau 原图：高票房类型组合的票房合计（面积）与热度合计（颜色）。" loading="lazy" style="position:absolute;left:68px;top:244px;width:586px;height:299px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:564px;width:610px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">Tableau 原图：高票房类型组合的票房合计（面积）与热度合计（颜色）。</div><div style="position:absolute;left:684px;top:234px;width:538px;height:319px;background:#E9EEE9;border-radius:8px;"></div><img src="assets/extra/film_network.jpg" alt="R / igraph 相似网络：基于 5 项标准化特征连接相似影片并做社区发现。" loading="lazy" style="position:absolute;left:694px;top:244px;width:518px;height:299px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:684px;top:564px;width:542px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">R / igraph 相似网络：基于 5 项标准化特征连接相似影片并做社区发现。</div><div style="position:absolute;left:58px;top:598px;width:1168px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">多视图分工与交互实现</div><div style="position:absolute;left:58px;top:638px;width:1168px;font-size:19px;line-height:28px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">Top 50 排行适合逐部对比，Top 1,000 类型组合与相似网络揭示宏观格局；个人部分进一步用 Python 聚合类型年份数据，以 D3.js 实现<br>带年份滑块与过渡动画的交互式 Streamgraph。</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     12 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#yiqia_rules" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#choice" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="12" data-key="choice" id="choice"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">Make Your Choice   /   公共空间交互   ·   5 人团队（两轮原型与界面迭代）</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">校园里的杯子，下一站可以去哪里？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">围绕国际学生寻找自带杯优惠和补水点的真实需求，参与方案比较、纸板空间原型与校园设施地图两轮迭代。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:238px;width:511px;height:286px;background:#E9EEE9;border-radius:8px;"></div><img src="assets/media/choice_model.jpg" alt="第一轮：纸板实体模型确定屏幕与留言板的相对空间位置。" loading="lazy" style="position:absolute;left:68px;top:248px;width:491px;height:266px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:535px;width:515px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">第一轮：纸板实体模型确定屏幕与留言板的相对空间位置。</div><div style="position:absolute;left:593px;top:238px;width:629px;height:286px;background:#E9EEE9;border-radius:8px;"></div><img src="assets/media/choice_map.jpg" alt="第二轮：设施地图整合咖啡店、补水点与共享杯架，提供同色图例与距离。" loading="lazy" style="position:absolute;left:603px;top:248px;width:609px;height:266px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:593px;top:535px;width:633px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">第二轮：设施地图整合咖啡店、补水点与共享杯架，提供同色图例与距离。</div><div style="position:absolute;left:58px;top:580px;width:749px;font-size:22px;line-height:31px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">从知道地点到决定下一步</div><div style="position:absolute;left:58px;top:620px;width:749px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">试用后将前进按钮移至右下角，让找地点、看详情与离开页面的操作路径更清晰。</div><div style="position:absolute;left:864px;top:574px;width:357px;font-size:40px;line-height:52px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">83 / 100</div><div style="position:absolute;left:864px;top:632px;width:357px;font-size:17px;line-height:25px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">原型的 SUS 可用性评分</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     13 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#film" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#muzika" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="13" data-key="muzika" id="muzika"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">TheMUZIKA   /   响应式前端原型   ·   HTML / CSS / JavaScript / Fetch API</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">从桌面浏览，到手机注册</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">面向原创音乐分享与组队场景，实现 5 个响应式前端页面，整合作品浏览、SoundCloud 试听与注册校验。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:233px;width:723px;height:320px;background:#E6E8EA;border-radius:8px;"></div><img src="assets/extra/muzika-desktop.jpg" alt="桌面首页：分类入口与音乐内容展示。" loading="lazy" style="position:absolute;left:68px;top:243px;width:703px;height:300px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:58px;top:564px;width:727px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">桌面首页：分类入口与音乐内容展示。</div><div style="position:absolute;left:803px;top:233px;width:419px;height:320px;background:#E6E8EA;border-radius:8px;"></div><img src="assets/extra/muzika-mobile.jpg" alt="手机注册页：按窄屏宽度重新排列表单。" loading="lazy" style="position:absolute;left:813px;top:243px;width:399px;height:300px;object-fit:contain;object-position:center;display:block;" /><div style="position:absolute;left:803px;top:564px;width:423px;font-size:15px;line-height:22px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">手机注册页：按窄屏宽度重新排列表单。</div><div style="position:absolute;left:58px;top:608px;width:1164px;font-size:19px;line-height:28px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">使用 Flexbox、Grid 与 768 px 媒体查询适配桌面与窄屏；通过 Fetch API 更新演示资料，对注册表单校验邮箱与密码一致性（前端原型，<br>无后端）。</div><a class="nav-btn" href="https://github.com/huoshanhui1230/themuzika" target="_blank" rel="noopener noreferrer" style="position:absolute;left:58px;top:675px;width:132px;height:39px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">查看网站源码</a><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     14 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#choice" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#studies" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="14" data-key="studies" id="studies"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">补充项目   /   算法、数据库与软件工程</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">三类工程问题，三种验证方式</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">覆盖机器学习模型对照、关系型数据库多表检索，以及面向对象状态仿真。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:240px;width:371px;height:434px;background:#E2EBE7;border-radius:10px;"></div><div style="position:absolute;left:82px;top:266px;width:327px;font-size:16px;line-height:23px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">机器学习 · 4 人团队</div><div style="position:absolute;left:82px;top:318px;width:327px;font-size:28px;line-height:40px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">CIFAR-10 图像分类</div><div style="position:absolute;left:82px;top:388px;width:327px;font-size:19px;line-height:31px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">在同一十分类任务下对照 PCA +<br>SVM、MLP 与小型 CNN；在<br>10,000 张测试图像上结合混淆矩阵<br>分析识别表现（小型 CNN 测试准确<br>率 61.50%）。</div><div style="position:absolute;left:454px;top:240px;width:371px;height:434px;background:#E6ECEF;border-radius:10px;"></div><div style="position:absolute;left:478px;top:266px;width:327px;font-size:16px;line-height:23px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">数据库系统 · 3 人团队</div><div style="position:absolute;left:478px;top:318px;width:327px;font-size:28px;line-height:40px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">汽车销售关系数据库</div><div style="position:absolute;left:478px;top:388px;width:327px;font-size:19px;line-height:31px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">负责销售检索模块与集成，用<br>Python DB-API 与 PLpgSQL 联结 5<br>张表，实现多字段大小写不敏感模糊<br>查询、在售优先与多级排序。</div><div style="position:absolute;left:850px;top:240px;width:371px;height:434px;background:#EBE8DF;border-radius:10px;"></div><div style="position:absolute;left:874px;top:266px;width:327px;font-size:16px;line-height:23px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">面向对象编程 · 3 人团队</div><div style="position:absolute;left:874px;top:318px;width:327px;font-size:28px;line-height:40px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">Java 路口交通仿真</div><div style="position:absolute;left:874px;top:388px;width:327px;font-size:19px;line-height:31px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">负责路网、路口逻辑与主程序集成。<br>用 3 × 10 矩阵建模路网，接入车辆<br>与信号灯模块，支持查询、调时与<br>60 步离散模拟。</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     15 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#muzika" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a><a class="nav-btn internal-link" href="#planning" style="position:absolute;left:1083px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">下一页</a></section></div><div class="slide-slot" data-index="15" data-key="planning" id="planning"><section class="board" style="position:relative;width:1280px;height:800px;background:#F7F6F1;overflow:hidden;"><div style="position:absolute;left:58px;top:30px;width:1144px;font-size:16px;line-height:24px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">补充项目   /   团队规划方案</div><div style="position:absolute;left:55px;top:74px;width:1174px;font-size:44px;line-height:60px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">怎样把项目的范围和验收条件说清楚？</div><div style="position:absolute;left:58px;top:150px;width:1169px;font-size:20px;line-height:30px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">两个团队规划项目分别从实施验收与范围估算切入，交付可供讨论、执行和复核的结构化文档。</div><div style="position:absolute;left:58px;top:206px;width:1164px;height:2px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:242px;width:567px;height:422px;background:#E2EBE7;border-radius:10px;"></div><div style="position:absolute;left:647px;top:242px;width:575px;height:422px;background:#EBE8DF;border-radius:10px;"></div><div style="position:absolute;left:85px;top:272px;width:514px;font-size:17px;line-height:25px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">咨询规划案例   /   2025 年下半年</div><div style="position:absolute;left:85px;top:325px;width:519px;font-size:30px;line-height:44px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">ClinicConnect 转型规划</div><div style="position:absolute;left:85px;top:402px;width:509px;font-size:21px;line-height:34px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">针对虚构医疗机构，负责变更管理、测试与质量保证<br>及 KPI 监控，将验收与持续监控拆分为技术、质量合<br>规、采用与战略四个维度。</div><div style="position:absolute;left:673px;top:272px;width:522px;font-size:17px;line-height:25px;font-weight:700;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">项目管理案例   /   2025 年 5 月</div><div style="position:absolute;left:673px;top:325px;width:519px;font-size:30px;line-height:44px;font-weight:700;color:#18362F;text-align:left;white-space:pre-wrap;word-break:break-word;">电商网站与支付接入规划</div><div style="position:absolute;left:673px;top:402px;width:511px;font-size:21px;line-height:34px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">负责范围约束、工作分解（WBS）、工时估算与成本<br>基线，梳理工作包依赖并将人力成本映射到阶段预算，<br>为后续偏差分析提供基准。</div><div style="position:absolute;left:58px;top:735px;width:1164px;height:1px;background:#CAD6CD;"></div><div style="position:absolute;left:58px;top:751px;width:674px;font-size:15px;line-height:24px;font-weight:400;color:#475C55;text-align:left;white-space:pre-wrap;word-break:break-word;">杨子豪     /     个人项目作品总集     ·     16 / 16</div><a class="nav-btn internal-link" href="#index" style="position:absolute;left:876px;top:744px;width:94px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">作品目录</a><a class="nav-btn internal-link" href="#studies" style="position:absolute;left:979px;top:744px;width:95px;height:36px;background:#E5EEE4;color:#18362F;border-radius:6px;font-size:16px;font-weight:700;text-decoration:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;">上一页</a></section></div>
-  </main>
+<body>
+
+<style>
+.nav{padding-block:0;background:var(--bg);border-bottom:1px solid var(--rule);z-index:5}
+.nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.me{font-weight:700;text-decoration:none;white-space:nowrap}
+.me span{margin-left:10px;font-weight:500;color:var(--mute)}
+.nav ul{display:flex;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a.s{display:block;padding:10px 12px;font-size:15px;text-decoration:none;white-space:nowrap}
+.nav a.s:hover{text-decoration:underline}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+@media(max-width:600px){.me span{display:none}.nav .wrap{gap:6px}.nav a.s{padding:10px 7px;font-size:14px}}
+</style>
+<nav class="nav band" aria-label="页面导航"><div class="wrap">
+<a class="me" href="#top">杨子豪<span>Zihao Yang</span></a>
+<ul><li><a class="s" href="#work">精选项目</a></li><li><a class="s" href="#more">其他作品</a></li><li><a class="s" href="#eng">工程与规划</a></li><li><a class="s" href="#about">关于</a></li></ul>
+</div></nav>
+
+<style>
+.cover{padding-top:clamp(14px,1.8vw,26px);padding-bottom:clamp(8px,1.6vw,20px)}
+.bento{display:grid;gap:12px;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));aspect-ratio:2.5/1;grid-template-areas:"in in xl xl pc pc" "in in bu bu vg fu"}
+.tile{position:relative;display:block;overflow:hidden;border-radius:14px;background:var(--c);color:var(--t);text-decoration:none;isolation:isolate}
+a.tile:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.tl{position:absolute;z-index:2;left:clamp(14px,1.4vw,20px);top:clamp(12px,1.3vw,18px);right:12px}
+.tl b{display:block;font-size:clamp(16px,1.35vw,20px);line-height:1.3;font-weight:700}
+.tl small{display:block;margin-top:2px;font-size:13px;line-height:1.45;opacity:.78}
+.tv{position:absolute;z-index:1;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+a.tile:hover .tv,a.tile:focus-visible .tv{transform:translateY(-6px)}
+.intro{grid-area:in;container-type:inline-size;--c:light-dark(#141414,#23221f);--t:#f3f2ed;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(20px,2.3vw,34px)}
+.intro h1{font-size:clamp(52px,22cqi,112px);line-height:.95;font-weight:900;letter-spacing:-.04em}
+.intro .en{margin-top:14px;font-size:14.5px;line-height:1.5;color:#b8b7b0}
+.intro .en b{display:block;font-size:clamp(18px,5cqi,24px);font-weight:600;color:#f3f2ed;letter-spacing:-.01em}
+.intro .st{max-width:25em;font-size:clamp(15px,4.4cqi,21px);line-height:1.75;color:#e6e5df;text-wrap:pretty}
+.intro .ft{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;padding-top:14px;border-top:1px solid #3b3a36;font-size:13.5px;line-height:1.6;color:#b8b7b0}
+.intro .lk{display:flex;flex-wrap:wrap;gap:2px 16px}
+.intro .lk a{color:#f3f2ed}
+.t-xl{grid-area:xl;--c:light-dark(#d6e1ff,#202c4b);--t:light-dark(#11204a,#e6ecff)}
+.t-xl .tv{left:0;right:0;margin-inline:auto;top:30%;width:86%}
+.t-pc{grid-area:pc;--c:#f0e6d7;--t:#1b261e}
+.t-pc .tv{top:0;right:0;bottom:0;left:auto;width:80%;height:100%;object-fit:cover;object-position:60% 55%;-webkit-mask-image:linear-gradient(to right,transparent,#000 32%);mask-image:linear-gradient(to right,transparent,#000 32%)}
+.t-pc .tv,.t-fu .tv{transform-origin:50% 100%}
+a.t-pc:hover .tv,a.t-fu:hover .tv,a.t-pc:focus-visible .tv,a.t-fu:focus-visible .tv{transform:scale(1.04)}
+.t-vg{grid-area:vg;--c:light-dark(#d9ebcd,#21311d);--t:light-dark(#172e18,#e3f0db)}
+.t-vg .tv{left:0;right:0;margin-inline:auto;top:36%;width:84%}
+.t-fu{grid-area:fu;--c:#18191b;--t:#f2f2f0}
+.t-fu .tv{left:0;right:0;bottom:0;width:100%;height:58%;object-fit:cover}
+.t-bu{grid-area:bu;--c:#ffc93c;--t:#2a1e16}
+.t-bu .tv{right:3%;top:20%;width:62%}
+@media(max-width:1179px){.bento{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));aspect-ratio:4/3.2;grid-template-areas:"in in xl xl" "in in pc pc" "bu bu vg fu"}}
+@media(max-width:859px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;aspect-ratio:auto;grid-template-areas:"in in" "xl xl" "pc pc" "bu bu" "vg fu"}.t-xl,.t-bu,.t-pc{aspect-ratio:2/1}.t-vg,.t-fu{aspect-ratio:1/1.08}.t-bu .tv{top:24%;width:58%}}
+@media(max-width:599px){.t-xl,.t-pc,.t-bu{aspect-ratio:16/10}.t-bu .tv{top:27%;right:2%;width:72%}}
+</style>
+<header class="cover band" id="top"><span class="al" id="cover"></span><span class="al" id="index"></span><div class="wrap bento">
+<div class="tile intro">
+<div><h1>杨子豪</h1><p class="en"><b>Zihao Yang</b>人机交互、软件开发与智能系统</p></div>
+<p class="st">从用户在哪一步停下来，到设备什么时候该提醒人，再到如何复核模型结果。这里记录我的设计选择，以及检验它们的过程。</p>
+<div class="ft"><p>悉尼大学计算机科学硕士，人机交互方向<br>预计 2027 年 5 月毕业</p><p class="lk"><a href="mailto:zihao.yang1@outlook.com">zihao.yang1@outlook.com</a><a href="https://github.com/huoshanhui1230" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+</div>
+<a class="tile t-xl" href="#xunlu"><span class="tl"><b>训录</b><small>移动交互与前端开发</small></span><img class="tv" src="img/tile-xunlu.webp" width="1032" height="802" alt="训录的三张手机界面：保存后撤销、Figma 原型与 H5 录入"></a>
+<a class="tile t-pc" href="#plantcare"><span class="tl"><b>PlantCare</b><small>实体交互与智能硬件</small></span><img class="tv" src="img/tile-plantcare.jpg" width="1100" height="673" alt="PlantCare 概念图：书桌上的盆栽旁，照护装置露出笑脸"></a>
+<a class="tile t-bu" href="#buge"><span class="tl"><b>一起不鸽</b><small>产品机制与视觉设计</small></span><img class="tv" src="img/tile-buge.webp" width="844" height="718" alt="一起不鸽的三张设计稿：首页、鸽子王揭晓和鸽了确认卡，旁边是探头鸽头像"></a>
+<a class="tile t-vg" href="#veggie"><span class="tl"><b>蔬菜摄入记录</b><small>用户研究与可用性</small></span><img class="tv" src="img/tile-veggie.webp" width="537" height="778" alt="蔬菜摄入记录的今日摘要与次日建议界面"></a>
+<a class="tile t-fu" href="#fusion"><span class="tl"><b><span class="nb">红外与可见光</span><span class="nb">图像融合</span></b><small>视觉模型评测</small></span><img class="tv" src="img/tile-fusion.jpg" width="480" height="360" alt="同一街景左半为红外输入、右半为融合输出"></a>
+</div></header>
+
+<style>
+.case+.case{border-top:1px solid var(--rule)}
+.al{display:block;height:0;overflow:hidden}
+.case>.wrap{display:grid;grid-template-columns:256px minmax(0,1fr);gap:28px clamp(36px,5vw,80px);padding-top:clamp(4px,1.4vw,20px)}
+.label{align-self:start}
+.label h2{font-size:clamp(30px,3vw,40px);line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.label .sub{margin-top:8px;font-size:17px;line-height:1.5;color:var(--mute)}
+.meta{margin-top:22px;font-size:14px;line-height:1.6}
+.meta div{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--rule)}
+.meta dt{color:var(--mute)}
+.links{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border:1px solid var(--ink);border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap}
+.links a:hover{background:var(--ink);color:var(--bg)}
+.claim{font-size:clamp(24px,2.5vw,30px);line-height:1.3;font-weight:700;text-wrap:balance}
+.lede{margin-top:12px;max-width:43em}
+.board{margin-top:28px;background:var(--board);padding:clamp(14px,2.4vw,32px)}
+.board+.board{margin-top:12px}
+.board h4{font-size:15px;line-height:1.5;font-weight:700}
+.board>figcaption,.g figcaption{margin-top:10px}
+.g{display:grid;gap:clamp(10px,2vw,24px)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.shot{border-radius:10px;box-shadow:0 0 0 1px rgba(0,0,0,.07)}
+.pts{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 36px}
+.pts.p2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pts h4,.side h4{font-size:17px;line-height:1.5;font-weight:700}
+.pts p,.side p{margin-top:6px;font-size:16px;line-height:1.75}
+.proof{margin-top:32px;padding-top:22px;border-top:2px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px}
+.proof.p2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proof b{display:block;font-size:clamp(30px,3.1vw,44px);line-height:1.1;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.proof p>span{display:block;margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--mute)}
+.proof b .hl{color:#141414}
+.note{margin-top:14px;font-size:13.5px;line-height:1.6;color:var(--mute)}
+[data-z]{cursor:zoom-in}
+@media(min-width:1000px){.label{position:sticky;top:84px}}
+@media(max-width:999px){.case>.wrap{grid-template-columns:minmax(0,1fr)}.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+@media(max-width:760px){.pts,.pts.p2,.proof,.proof.p2{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.meta{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="work">
+
+<section class="case band" id="xunlu" aria-labelledby="h-xunlu"><span class="al" id="xunlu_state"></span><div class="wrap">
+<aside class="label">
+<h2 id="h-xunlu">训录</h2>
+<p class="sub">力量训练记录应用</p>
+<dl class="meta">
+<div><dt>角色</dt><dd>交互设计与前端开发</dd></div>
+<div><dt>时间</dt><dd>2026.09 – 2026.11，开发中</dd></div>
+<div><dt>技术</dt><dd>Figma、Vue 3、TypeScript、uni-app、SQLite、Vitest、fast-check</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/huoshanhui1230/xunlu-workout-logger" target="_blank" rel="noopener">源码 ↗</a><a href="https://www.figma.com/proto/EfIzYMgSHIXhznjWTUPGeJ/%E8%AE%AD%E5%BD%95-%C2%B7?node-id=83-748" target="_blank" rel="noopener">Figma 原型 ↗</a><a href="https://github.com/huoshanhui1230/xunlu-workout-logger/actions/runs/43581724804" target="_blank" rel="noopener">CI 记录 ↗</a></p>
+</aside>
+<div>
+<h3 class="claim">两组训练之间，单手也能记完一组</h3>
+<p class="lede">训录面向有训练基础、想在健身房里快速记录的人。我完成了浅色、深色两套核心流程与边界状态的 Figma 原型，再用 Vue 3、TypeScript 和 uni-app 把底部触屏滚轮做成可运行的界面。</p>
+<figure class="board"><div class="g g3">
+<figure><img class="shot" data-z src="img/xunlu-figma.jpg" width="402" height="874" alt="训录 Figma 原型：记录第 3 组的底部滚轮面板" loading="lazy"><figcaption class="cap">Figma 原型</figcaption></figure>
+<figure><img class="shot" data-z src="img/xunlu-h5.jpg" width="540" height="1174" alt="训录 H5 运行画面：首次记录该动作，预留次数一列显示横线" loading="lazy"><figcaption class="cap">H5 运行：首次记录，预留次数留空</figcaption></figure>
+<figure><img class="shot" data-z src="img/xunlu-saved.jpg" width="540" height="1174" alt="训录 H5 运行画面：保存后底部出现撤销入口" loading="lazy"><figcaption class="cap">H5 运行：保存后 5 秒内可撤销</figcaption></figure>
+</div></figure>
+<figure class="board"><img data-z src="img/xunlu-boards.jpg" width="1600" height="1015" alt="训录 Figma 主流程画板节选，左为浅色主题，右为深色主题" loading="lazy"><figcaption class="cap">Figma 主流程画板节选，左为浅色、右为深色。两套主题各 79 个画板，覆盖首次使用、训练、计划、历史与设置。</figcaption></figure>
+<div class="pts">
+<div><h4>把动作留在拇指区</h4><p>重量、次数和预留次数（RIR）并排成三列滚轮，滚轮和确认键都在屏幕底部。滑动微调后原位确认，不必调出键盘。</p></div>
+<div><h4>默认值有明确来源</h4><p>重量与次数按“已采纳建议 &gt; 本次上一组 &gt; 目标值”预填。第一次记录某个动作时，预留次数留空，之后可以补填。</p></div>
+<div><h4>切走以后还能接着记</h4><p>拉起滚轮时先暂存待录组和初始值，App 端写入 SQLite，冷启动后询问是否继续。撤销最近一组后，组号自动重排。</p></div>
+</div>
+<div class="proof">
+<p><b><span class="hl">231 / 231</span></b><span>同一次提交通过的 Vitest 测试：规则引擎 112、训练会话 107、移动端 12</span></p>
+<p><b>2,000 轮</b><span>fast-check 随机生成动作与历史组，检查加重建议始终不超过上限</span></p>
+<p><b>H5 + App</b><span>同一次 CI 中通过类型检查与双端构建</span></p>
+</div>
+</div>
+</div></section>
+
+<style>
+.gpc{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.chart{display:flex;flex-direction:column}
+.fig{position:relative;flex:1;min-height:280px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font-size:13px;fill:var(--mute);paint-order:stroke;stroke:var(--board);stroke-width:4px;stroke-linejoin:round}
+.fig .gl{stroke:var(--rule);stroke-width:1}
+.fig .ref{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:5 4;opacity:.75}
+.fig .ref2{stroke:var(--mute);stroke-width:1.2;stroke-dasharray:2 4}
+.fig .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.fig .ar{fill:var(--ink);opacity:.07}
+.fig .dot{fill:var(--ink)}
+.fig text.k{fill:var(--ink);font-weight:600}
+.g4 b{color:var(--ink);font-weight:700;margin-right:6px}
+@media(max-width:700px){.gpc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="case band" id="plantcare" aria-labelledby="h-plant"><span class="al" id="plant"></span><span class="al" id="plant_test"></span><div class="wrap">
+<aside class="label">
+<h2 id="h-plant">PlantCare</h2>
+<p class="sub">智能盆栽照护装置</p>
+<dl class="meta">
+<div><dt>团队</dt><dd>5 人</dd></div>
+<div><dt>我负责</dt><dd>R7 精简方案、探头标定、测试与日志分析、报告与视频</dd></div>
+<div><dt>时间</dt><dd>2026.08 – 2026.11</dd></div>
+<div><dt>技术</dt><dd>ESP32、电容式土壤探头、PIR 人体感应、Gemini API、PlatformIO</dd></div>
+</dl>
+<p class="links"><a href="https://github.com/huoshanhui1230/plantcare-esp32" target="_blank" rel="noopener">固件与测试代码 ↗</a></p>
+</aside>
+<div>
+<h3 class="claim">盆土需要水，人也要刚好在场</h3>
+<p class="lede">一台立在花盆旁的照护装置。ESP32 在本地判断盆土状态，用灯色和表情一直显示；只有盆土偏干、并且有人走近时，它才出声提醒。要不要浇水，由人看过盆土后决定，设备本身不浇水。</p>
+<figure class="board"><div class="g gpc">
+<figure><img data-z src="img/plant-device.jpg" width="900" height="1178" alt="与水晶花烛装配在一起的 PlantCare 实机" loading="lazy"><figcaption class="cap">实机。叶片是 PETG 导光罩，正面白色半球是人体感应透镜。</figcaption></figure>
+<div class="chart"><h4>一次真实浇水后的相对湿润指数 R</h4><div class="fig"><svg id="rc" role="img" aria-label="浇水后相对湿润指数 R 的变化：首次采样 126.2，之后逐渐回落，约 17 小时后为 68.7，始终高于恢复线 49。"></svg></div><p class="cap">每个点是一次真实采样，间隔 5 分钟。R 以本盆标定的干、湿土样为 0 和 100，可以超出这个范围。浇入 300 mL 并按键后，设备在第 10 分钟确认转绿；之后 17 小时，读数一直高于恢复线。</p></div>
+</div></figure>
+<figure class="board"><div class="g g4">
+<figure><img data-z src="img/plant-yellow.jpg" width="400" height="480" alt="黄灯与担心的表情：盆土偏干" loading="lazy"><figcaption class="cap"><b>黄灯</b>偏干，请看一眼盆土</figcaption></figure>
+<figure><img data-z src="img/plant-blue.jpg" width="400" height="480" alt="蓝灯与期待的表情：已浇水，等待复测" loading="lazy"><figcaption class="cap"><b>蓝灯</b>已浇水，等待复测</figcaption></figure>
+<figure><img data-z src="img/plant-green.jpg" width="400" height="480" alt="绿灯与微笑的表情：读数恢复" loading="lazy"><figcaption class="cap"><b>绿灯</b>读数恢复</figcaption></figure>
+<figure><img data-z src="img/plant-pause.jpg" width="400" height="480" alt="灯环熄灭，屏幕显示警示图标：读数失效" loading="lazy"><figcaption class="cap"><b>熄灯</b>读数失效，暂停提醒</figcaption></figure>
+</div></figure>
+<div class="pts p2">
+<div><h4>只留两类传感器</h4><p>我提出的 R7 方案去掉了空气温湿度等回答不了“该不该浇水”的传感器，只留土壤探头和人体感应：探头决定何时该看一眼，人体感应决定何时出声。</p></div>
+<div><h4>浇完先等，再确认</h4><p>刚浇水时探头附近瞬间饱和，首轮读数触底 142 mV。按下“已浇水”后等待 10 分钟，最近 3 轮有效读数都到达恢复线才转绿，异常读数会被搁置。</p></div>
+<div><h4>AI 只解释，不做决定</h4><p>状态切换后，Gemini 用设备已经算好的数值写一句说明。固件逐项核对说明中的数字，校验失败或断网时改用本地模板。</p></div>
+<div><h4>试用改写了说明书</h4><p>超过 10 人在现场试用。首次使用的人要靠口头解释才懂灯色，所以把三种灯色和对应动作放到了手册首页。</p></div>
+</div>
+<div class="proof">
+<p><b><span class="hl">17.2 小时</span></b><span>在同一盆水晶花烛上连续运行，没有重启</span></p>
+<p><b>207 / 207</b><span>每 5 分钟一次的定时采样全部有效</span></p>
+<p><b>2 / 2</b><span>Gemini 的说明首次即通过设备校验，耗时 4.7 秒和 5.0 秒</span></p>
+</div>
+</div>
+</div></section>
+
+<style>
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gph figure{display:flex;flex-direction:column}
+.gph .shot{border-radius:12px}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="case band" id="buge" aria-labelledby="h-bu"><span class="al" id="yiqia"></span><span class="al" id="yiqia_rules"></span><div class="wrap">
+<aside class="label">
+<h2 id="h-bu">一起不鸽</h2>
+<p class="sub">熟人约饭小程序</p>
+<dl class="meta">
+<div><dt>角色</dt><dd>产品规则、交互与视觉设计</dd></div>
+<div><dt>时间</dt><dd>2026.09 – 2026.11</dd></div>
+<div><dt>阶段</dt><dd>高保真设计稿 v0.1 已完成，小程序开发中，尚未上线</dd></div>
+<div><dt>技术</dt><dd>uni-app（Vue 3）、TypeScript、NestJS、MySQL</dd></div>
+</dl>
+</aside>
+<div>
+<h3 class="claim">鸽了要有代价，但不伤和气</h3>
+<p class="lede">面向在微信群里约饭的熟人小圈子。它不做聊天，只负责把局定下来：发起计划，大家一键表态；跟了又退出就是“鸽了”，全群都会知道，每周还评一次鸽子王。我负责产品规则、交互，以及整套“饭桌贴纸风”视觉。</p>
+<figure class="board"><div class="g g4 gph">
+<figure><img class="shot" data-z src="img/buge-home.webp" width="610" height="1319" alt="一起不鸽首页：本周日期条、本周鸽子王卡片和待我表态列表，按钮写着“跟了 · 周五 18:30”" loading="lazy"><figcaption class="cap"><b>首页</b>待我表态的局排在最前，按钮上写着时间</figcaption></figure>
+<figure><img class="shot" data-z src="img/buge-join.webp" width="610" height="1319" alt="跟了确认卡：完整的日期、时刻和地点，以及时间冲突提醒" loading="lazy"><figcaption class="cap"><b>跟了</b>确认卡再写一遍时间，撞了别的局先提醒</figcaption></figure>
+<figure><img class="shot" data-z src="img/buge-flake.webp" width="610" height="1319" alt="鸽了确认卡：先列出通知全群、本次鸽值、人数变化和免鸽卡，再选理由确认" loading="lazy"><figcaption class="cap"><b>鸽了</b>先列出后果，再多点一步才算数</figcaption></figure>
+<figure><img class="shot" data-z src="img/buge-king.webp" width="610" height="1319" alt="鸽子王揭晓页：戴皇冠的鸽子头像、本周鸽了次数、鸽值和鸽王任务卡" loading="lazy"><figcaption class="cap"><b>鸽子王</b>每周一揭晓，还要领一张鸽王任务卡</figcaption></figure>
+</div></figure>
+<figure class="board"><img data-z src="img/buge-style.webp" width="1938" height="1319" alt="一起不鸽风格基础：色彩、字体、按钮与标签，以及鸽子王头像的各种状态" loading="lazy"><figcaption class="cap">风格基础：粗描边加硬投影，像贴在饭桌上的贴纸。标题、时间和数字用站酷快乐体，正文用思源黑体；当选鸽子王后，所有出现头像的地方都换成鸽子头套，挂一整周。</figcaption></figure>
+<figure class="board"><div class="g g2">
+<figure><img data-z src="img/buge-themes.webp" width="1938" height="1319" alt="三套主题对比：饭桌贴纸风、软糖风和清爽风" loading="lazy"><figcaption class="cap">三套主题：贴纸风（默认）、软糖风和清爽风。页面结构、按钮文案和时间提醒完全一致，只换皮肤。</figcaption></figure>
+<figure><img data-z src="img/buge-share.webp" width="1938" height="1319" alt="分享到群的卡片配图：招募中、已成局、鸽王局和改了时间四种状态" loading="lazy"><figcaption class="cap">发到群里的卡片配图：时间最大，日期和地点放第二行；人数按分享那一刻生成，改了时间会划掉旧时间。</figcaption></figure>
+</div></figure>
+<div class="pts p2">
+<div><h4>时间写在按钮上</h4><p>列表里的按钮就是“跟了 · 周五 18:30”，不用点进详情。确认卡首行写全“本周五 · 10月23日 · 晚上 18:30”，再附倒计时；和已跟的局撞了时间会先提醒，免得有人以为是下周五。</p></div>
+<div><h4>跟了是一个承诺</h4><p>成员表态有 6 种状态、11 种转换。跟了 5 分钟内可以撤回，不留记录；之后反悔就是鸽了。满员排候补，有人鸽了自动递补；发起人改了时间或地点，已跟的人要重新确认。</p></div>
+<div><h4>鸽了之前，先看后果</h4><p>确认卡先列后果：全群会收到通知、这次记几分鸽值、人数会不会跌破成局线。鸽得越晚分越高，提前 3 天以上记 1 分，不到 2 小时记 5 分；每人每群每月一张免鸽卡，开始前还能“回归”一次。</p></div>
+<div><h4>一套结构，三套皮肤</h4><p>颜色按含义分工：番茄红是跟了，芥末黄是鸽王，薄荷绿是成局，天空蓝是招募中，鸽子灰是鸽了。三套主题只换颜色、字体和装饰，群友各用各的主题，也认得出谁是鸽子王。</p></div>
+</div>
+<div class="proof">
+<p><b><span class="hl">31 页</span></b><span>高保真设计稿：风格基础、核心流程、鸽王专属页与 AA 记账</span></p>
+<p><b>11 种</b><span>成员表态的状态转换，含撤回、候补递补和改期后重新确认</span></p>
+<p><b>4 档</b><span>鸽值，按离开始还有多久计 1 到 5 分</span></p>
+</div>
+<p class="note">设计稿 v0.1 完成于 2026 年 10 月；小程序仍在开发，尚未上线。图中的人名、群名和金额都是设计示例。</p>
+</div>
+</div></section>
+
+<style>
+.gv{grid-template-columns:minmax(0,.85fr) minmax(0,.85fr) minmax(0,2fr)}
+.seq{display:flex;flex-direction:column}
+.seq ol{flex:1;margin-top:12px;display:grid;align-content:space-between;gap:6px}
+.seq li{display:grid;grid-template-columns:9.6em minmax(0,1fr) 2.4em;gap:10px;align-items:center;font-size:13.5px;line-height:1.35}
+.seq .tr{height:12px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.seq .tr i{display:block;height:100%;background:color-mix(in srgb,var(--ink) 52%,var(--board))}
+.seq li.lo .tr i{background:var(--hl)}
+.seq li.lo .t{font-weight:700}
+.seq .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.side{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+@media(max-width:760px){.gv{grid-template-columns:repeat(2,minmax(0,1fr))}.seq{grid-column:1/-1}.side{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="case band" id="veggie" aria-labelledby="h-veg"><span class="al" id="veggie_feedback"></span><div class="wrap">
+<aside class="label">
+<h2 id="h-veg">蔬菜摄入记录</h2>
+<p class="sub">饮食记录应用的<span class="nb">可用性研究与改版</span></p>
+<dl class="meta">
+<div><dt>团队</dt><dd>5 人</dd></div>
+<div><dt>我负责</dt><dd>用户画像，每日反馈与次日建议的任务和界面，1 场出声思考测试，认知走查，演示视频</dd></div>
+<div><dt>时间</dt><dd>2026.03 – 2026.06</dd></div>
+<div><dt>方法</dt><dd>Figma、出声思考、认知走查、SEQ、UMUX-Lite</dd></div>
+</dl>
+<p class="links"><a href="https://www.figma.com/design/UteSkTh6WtDwnryXH1URGO/Veggie-Tracker?node-id=0-1" target="_blank" rel="noopener">Figma 设计稿 ↗</a><a href="https://www.figma.com/proto/UteSkTh6WtDwnryXH1URGO/Veggie-Tracker?page-id=0%3A1&amp;node-id=194-82&amp;scaling=scale-down&amp;content-scaling=fixed&amp;show-proto-sidebar=1" target="_blank" rel="noopener">每日反馈原型 ↗</a></p>
+</aside>
+<div>
+<h3 class="claim">修改一餐时，也要看得见全天总量</h3>
+<p class="lede">面向刚开始调整饮食的学生。我负责“每日反馈”和“次日建议”两项任务的设计；团队请 5 名参与者各完成 10 项任务，我主持其中一场出声思考测试，并结合认知走查找出用户卡住的步骤。</p>
+<figure class="board"><div class="g gv">
+<figure><img class="shot" data-z src="img/veggie-summary.jpg" width="402" height="874" alt="今日摘要：已记录 5 份，目标 6 份，并列出各餐贡献" loading="lazy"><figcaption class="cap">今日摘要</figcaption></figure>
+<figure><img class="shot" data-z src="img/veggie-tip.jpg" width="402" height="874" alt="次日建议：给出一餐就能做到的补充做法" loading="lazy"><figcaption class="cap">次日建议</figcaption></figure>
+<div class="seq"><h4>10 项任务的平均易用度</h4><p class="cap">SEQ，1 分最难、7 分最易，5 人平均</p>
+<ol>
+<li><span class="t">记录全天摄入</span><span class="tr"><i style="width:93.3%"></i></span><span class="v">6.6</span></li>
+<li><span class="t">按餐分配份数</span><span class="tr"><i style="width:80%"></i></span><span class="v">5.8</span></li>
+<li class="lo"><span class="t">改正高估的晚餐</span><span class="tr"><i style="width:60%"></i></span><span class="v"><span class="hl">4.6</span></span></li>
+<li><span class="t">调整分餐份数</span><span class="tr"><i style="width:80%"></i></span><span class="v">5.8</span></li>
+<li><span class="t">换算两杯生菜</span><span class="tr"><i style="width:63.3%"></i></span><span class="v">4.8</span></li>
+<li><span class="t">换算 75 克生菜</span><span class="tr"><i style="width:70%"></i></span><span class="v">5.2</span></li>
+<li><span class="t">查看已读进度</span><span class="tr"><i style="width:93.3%"></i></span><span class="v">6.6</span></li>
+<li><span class="t">打开下一个未读主题</span><span class="tr"><i style="width:96.7%"></i></span><span class="v">6.8</span></li>
+<li><span class="t">查看当日反馈</span><span class="tr"><i style="width:90%"></i></span><span class="v">6.4</span></li>
+<li><span class="t">寻找实用建议</span><span class="tr"><i style="width:90%"></i></span><span class="v">6.4</span></li>
+</ol></div>
+</div></figure>
+<div class="pts p2">
+<div><h4>先让数字可解释</h4><p>今日摘要把已记录量、目标和差额放在同一张卡上（原型中为 5 / 6 份），每餐的贡献也留在眼前。</p></div>
+<div><h4>把差额变成明天的一餐</h4><p>从摘要进入次日建议，给出早餐加一份沙拉、加餐带个番茄这类一餐就能做到的选择，采不采纳由用户决定。</p></div>
+</div>
+<figure class="board side"><img data-z src="img/veggie-edit.jpg" width="715" height="504" alt="左为旧版晚餐编辑弹窗，右为改版后四餐同屏的编辑页" loading="lazy"><div><h4>先修纠错这一步</h4><p>“改正高估的晚餐”得分最低：旧版的晚餐弹窗只能改这一餐，要改全天总量得删掉重记。改版（右）把四个餐次放到同一页编辑，底部实时核对全天合计；份量换算说明下也加了直接记录的入口。</p></div></figure>
+<div class="proof p2">
+<p><b><span class="hl">80 / 100</span></b><span>UMUX-Lite 整体可用性均分，5 人</span></p>
+<p><b>10 / 10</b><span>每位参与者都完成了全部 10 项任务，其中 3 项各有 1 人需要帮助</span></p>
+</div>
+<p class="note">改版后的设计尚未复测。</p>
+</div>
+</div></section>
+
+<style>
+.scroll{overflow-x:auto}
+.mtab{width:100%;margin-top:12px;border-collapse:collapse;font-size:14.5px}
+.mtab th,.mtab td{padding:10px 8px;border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;vertical-align:middle}
+.mtab th:first-child,.mtab td:first-child{padding-left:0;text-align:left;white-space:normal}
+.mtab td:last-child,.mtab th:last-child{padding-right:0}
+.mtab thead th{border-top:0;font-size:13.5px;font-weight:500;color:var(--mute)}
+.mtab td:first-child b{font-weight:600}
+.mtab small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}
+.mtab .dv{width:30%}
+.trk{position:relative;display:block;height:12px}
+.trk::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;border-left:1px solid var(--mute)}
+.trk i{position:absolute;top:0;bottom:0;width:max(2px,calc(var(--w) / 2))}
+.trk i.p{left:50%;background:var(--ink)}
+.trk i.n{right:50%;background:var(--mute)}
+@media(max-width:600px){.mtab .dv{display:none}.mtab{font-size:13px}.mtab th,.mtab td{padding:9px 5px}}
+</style>
+<section class="case band" id="fusion" aria-labelledby="h-fu"><div class="wrap">
+<aside class="label">
+<h2 id="h-fu"><span class="nb">红外与可见光</span><span class="nb">图像融合</span></h2>
+<p class="sub">融合模型评测</p>
+<dl class="meta">
+<div><dt>团队</dt><dd>8 人研究团队</dd></div>
+<div><dt>我负责</dt><dd>B1-LR DiT 与 TDFusion 评测，GDER 对照验证</dd></div>
+<div><dt>时间</dt><dd>2026.08 – 2026.11</dd></div>
+<div><dt>技术</dt><dd>Python、PyTorch、M3FD 数据集</dd></div>
+</dl>
+</aside>
+<div>
+<h3 class="claim">融合输出里留下了哪些街景细节？</h3>
+<p class="lede">红外图像在夜间和烟雾中保留热目标，可见光图像保留颜色与纹理，融合要把两者合成一张。我评测了借鉴 DiT 结构的 TDFusion 改进模型 B1-LR DiT：在 M3FD 的 1,050 对测试图像上计算 6 项融合指标，逐图抽查局部细节，并为 GDER（门控动态专家重标定）模块做对照验证。</p>
+<figure class="board"><div class="g g3">
+<figure><img data-z src="img/fusion-ir.jpg" width="480" height="520" alt="红外输入图像，下方为两处局部放大" loading="lazy"><figcaption class="cap">红外输入</figcaption></figure>
+<figure><img data-z src="img/fusion-vis.jpg" width="480" height="520" alt="可见光输入图像，下方为两处局部放大" loading="lazy"><figcaption class="cap">可见光输入</figcaption></figure>
+<figure><img data-z src="img/fusion-fused.jpg" width="478" height="520" alt="B1-LR DiT 融合输出，下方为两处局部放大" loading="lazy"><figcaption class="cap">B1-LR DiT 融合输出</figcaption></figure>
+</div><figcaption class="cap">同一街景。橙框对应车头热源，蓝框对应远处塔架，下方是原图放大。</figcaption></figure>
+<figure class="board"><h4>细节与边缘得分上升，结构相似度下降</h4>
+<div class="scroll"><table class="mtab">
+<thead><tr><th scope="col">指标</th><th scope="col">TDFusion 参考值</th><th scope="col">B1-LR DiT</th><th class="dv" aria-hidden="true"></th><th scope="col">变化</th></tr></thead>
+<tbody>
+<tr><td><b>SF</b><small>空间频率</small></td><td>14.4900</td><td>15.6480</td><td class="dv"><span class="trk"><i class="p" style="--w:99.9%"></i></span></td><td><span class="hl">+7.99%</span></td></tr>
+<tr><td><b>Q<sup>AB/F</sup></b><small>边缘保留</small></td><td>0.6500</td><td>0.6622</td><td class="dv"><span class="trk"><i class="p" style="--w:23.5%"></i></span></td><td>+1.88%</td></tr>
+<tr><td><b>EN</b><small>信息熵</small></td><td>6.9900</td><td>6.9956</td><td class="dv"><span class="trk"><i class="p" style="--w:1%"></i></span></td><td>+0.08%</td></tr>
+<tr><td><b>VIF</b><small>视觉保真度</small></td><td>0.4100</td><td>0.4101</td><td class="dv"><span class="trk"><i class="p" style="--w:0.3%"></i></span></td><td>+0.02%</td></tr>
+<tr><td><b>SCD</b><small>差异相关和</small></td><td>1.8300</td><td>1.8284</td><td class="dv"><span class="trk"><i class="n" style="--w:1.1%"></i></span></td><td>−0.09%</td></tr>
+<tr><td><b>SSIM</b><small>结构相似度</small></td><td>0.7200</td><td>0.7017</td><td class="dv"><span class="trk"><i class="n" style="--w:31.8%"></i></span></td><td><span class="hl">−2.54%</span></td></tr>
+</tbody></table></div>
+<figcaption class="cap">参考值来自 TDFusion 论文的 300 对图像结果；B1-LR DiT 在 1,050 对图像上评测，且只训练了计划 40 轮中的 11 轮。两者测试条件不同，这组比较只作初步参考。</figcaption></figure>
+<div class="pts p2">
+<div><h4>分数要回到画面里看</h4><p>逐图对照红外、可见光和融合结果，检查车头热源、远处轮廓这类局部有没有保留，判断分数变化在画面里对应什么。</p></div>
+<div><h4>写清取舍和口径</h4><p>SF 与 Q<sup>AB/F</sup> 上升，说明细节和边缘更丰富；SSIM 下降，说明结构保真变弱。结论同时写明了与参考值在测试口径上的差异。</p></div>
+</div>
+</div>
+</div></section>
+
+</main>
+
+<style>
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;padding-bottom:16px;border-bottom:2px solid var(--ink)}
+.sh h2{font-size:clamp(32px,3.4vw,44px);line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.sh p{font-size:15px;color:var(--mute)}
+.more{border-top:1px solid var(--rule)}
+.cards{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 32px}
+.art{position:relative;aspect-ratio:4/3;background:var(--board)}
+.art img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain}
+.art img.a1{left:6%;top:12%;width:62%;height:76%}
+.art img.a2{left:72%;top:9%;width:22%;height:82%}
+.card h3{margin-top:18px;font-size:clamp(22px,2.2vw,26px);line-height:1.3;font-weight:700}
+.card .sub{font-size:15px;color:var(--mute)}
+.card .mm{margin-top:12px;font-size:14px;line-height:1.6}
+.card .tx{margin-top:8px;font-size:16px;line-height:1.75}
+.kv{margin-top:16px;padding-top:14px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.kv b{font-size:32px;line-height:1.1;font-weight:600;white-space:nowrap}
+.kv>span{font-size:13.5px;color:var(--mute)}
+.card .links{margin-top:16px}
+@media(max-width:999px){.cards{grid-template-columns:minmax(0,1fr)}.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:start}.card h3{margin-top:0}}
+@media(max-width:640px){.card{grid-template-columns:minmax(0,1fr);gap:0}.card h3{margin-top:16px}}
+</style>
+<section class="more band" id="more" aria-labelledby="h-more"><div class="wrap">
+<div class="sh"><h2 id="h-more">其他作品</h2><p>公共空间交互、数据可视化与早期前端原型</p></div>
+<div class="cards">
+<article class="card" id="choice">
+<div class="art"><img data-z src="img/choice-map.jpg" width="1200" height="675" alt="Make Your Choice 第二轮原型：校园设施地图，右侧列出最近点位与距离" loading="lazy"></div>
+<div>
+<h3>Make Your Choice</h3>
+<p class="sub">校园自带杯互动装置</p>
+<p class="mm">2025.10，5 人团队。我参与方案比较、纸板模型和两轮界面迭代。</p>
+<p class="tx">帮国际学生在校园里找到接受自带杯的咖啡店、补水点和共享杯架。第一轮用纸板模型确定屏幕与留言板的相对位置；第二轮把三类设施放进同一张地图，在图旁列出最近的点位和距离。试用后把“下一步”按钮移到右下角，避免浏览详情时误跳。</p>
+<p class="kv"><b><span class="hl">83</span> / 100</b><span>原型的 SUS 可用性评分</span></p>
+</div>
+</article>
+<article class="card" id="film">
+<div class="art"><img data-z src="img/film-bubbles.jpg" width="860" height="875" alt="Tableau 气泡图：高票房类型组合的票房合计与热度合计" loading="lazy"></div>
+<div>
+<h3>电影类型与票房</h3>
+<p class="sub">数据可视化</p>
+<p class="mm">2025.05，团队项目加个人部分。Tableau、R（igraph）、Python、D3.js。</p>
+<p class="tx">问题是“票房靠前的电影有什么相似之处”。我负责其中两张 Tableau 图和一张相似网络：Top 50 条形图逐部比较，Top 1,000 类型组合气泡图看整体分布；再把评分、评价数、热度、时长和预算标准化，以欧氏距离连接相似影片，用 igraph 做社区发现。个人部分用 Python 聚合类型与年份数据，以 D3.js 做了带年份滑块和过渡动画的 Streamgraph。</p>
+<p class="note">基于历史样本的探索分析，不推断因果，也不预测票房。</p>
+</div>
+</article>
+<article class="card" id="muzika">
+<div class="art"><img class="a1" data-z src="img/muzika-desktop.jpg" width="900" height="563" alt="TheMUZIKA 桌面首页" loading="lazy"><img class="a2" data-z src="img/muzika-mobile.jpg" width="390" height="844" alt="TheMUZIKA 手机注册页" loading="lazy"></div>
+<div>
+<h3>TheMUZIKA</h3>
+<p class="sub">原创音乐社区前端原型</p>
+<p class="mm">2023.08 – 2023.11，网页设计与前端实现。HTML、CSS、JavaScript。</p>
+<p class="tx">为原创音乐分享与组乐队设计并实现首页、音乐分享、乐队、注册和登录 5 个页面。用 Flexbox、Grid 和 768 px 断点适配桌面与手机；分享页嵌入 SoundCloud 播放器，乐队页通过 Fetch API 读取示例成员资料，注册时校验邮箱格式和两次密码是否一致。</p>
+<p class="note">前端原型，不含后端账号。</p>
+<p class="links"><a href="https://github.com/huoshanhui1230/themuzika" target="_blank" rel="noopener">网站源码 ↗</a></p>
+</div>
+</article>
+</div>
+</div></section>
+
+<style>
+.eng ol{margin-top:4px}
+.eng li{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2fr);gap:6px 48px;padding:22px 0;border-bottom:1px solid var(--rule)}
+.eng h3{font-size:17px;line-height:1.5;font-weight:700}
+.eng .mm{margin-top:2px;font-size:13.5px;color:var(--mute)}
+.eng .tx{font-size:16px;line-height:1.75}
+@media(max-width:700px){.eng li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="eng band" id="eng" aria-labelledby="h-eng"><span class="al" id="studies"></span><div class="wrap">
+<div class="sh"><h2 id="h-eng">工程与规划</h2><p>模型实验、数据库、软件原型与团队规划方案</p></div>
+<ol>
+<li><div><h3>CIFAR-10 图像分类模型对比</h3><p class="mm">2025.10，4 人团队</p></div><p class="tx">在同一个十分类任务上对比 PCA + SVM、MLP 和小型 CNN，围绕学习率、批大小和 Dropout 做了 5 组 CNN 参数实验，并用混淆矩阵分析各类别的识别表现。团队的 CNN 在 10,000 张测试图像上准确率为 61.50%。</p></li>
+<li><div><h3>汽车销售数据库应用</h3><p class="mm">2025.05，3 人团队</p></div><p class="tx">负责销售记录检索的 Python 与 SQL 实现：用 Python DB-API 和 PLpgSQL 联结 5 张表，支持多字段、大小写不敏感的模糊查询，并按在售优先和多级规则排序。同时负责提交文件的一致性检查与最终集成。</p></li>
+<li><div><h3>Java 路口交通仿真</h3><p class="mm">2025.05，3 人团队</p></div><p class="tx">实现路网类与路口逻辑并集成到主程序：用 3 × 10 的矩阵表示路网，接入车辆与信号灯模块，支持车辆登记、状态查询、信号时长调整和 60 步离散模拟。也绘制了对应的 UML 并撰写设计报告。</p></li>
+<li id="planning"><div><h3>ClinicConnect 数字化转型规划</h3><p class="mm">2025 年下半年，团队方案</p></div><p class="tx">为一家虚构的医疗机构制定转型方案。我负责变更管理、测试与质量保证、KPI 监控和持续改进，把验收与监控拆成技术、质量合规、采用和战略四个维度。</p></li>
+<li><div><h3>电商网站与支付接入规划</h3><p class="mm">2025.05，团队方案</p></div><p class="tx">负责范围约束、工作分解（WBS）、工时估算和成本基线：梳理工作包之间的依赖，把人力成本映射到阶段预算，为后续的成本偏差分析提供基准。</p></li>
+</ol>
+</div></section>
+
+<style>
+.about{--ab:light-dark(#141414,#1e1d1b);background:var(--ab);color:#f1f0eb}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr);gap:40px 56px}
+.about h2{font-size:clamp(32px,3.4vw,44px);line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.about .bio{margin-top:16px;font-size:clamp(17px,1.5vw,19px);line-height:1.75}
+.about .ct{margin-top:22px;font-size:16px;line-height:2}
+.about h3{font-size:13.5px;font-weight:500;color:#aeada6;padding-bottom:10px;border-bottom:1px solid #3a3936}
+.ed li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid #2d2c2a;font-size:15px;line-height:1.6}
+.ed b{font-weight:600}
+.ed .yr{grid-row:1;grid-column:2;font-size:13.5px;color:#aeada6;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ed .dg{grid-column:1/-1;color:#d6d5cf}
+.sk div{padding:12px 0;border-bottom:1px solid #2d2c2a}
+.sk dt{font-size:15px;font-weight:600}
+.sk dd{margin-top:4px;font-size:15px;line-height:1.7;color:#d6d5cf}
+.foot{margin-top:clamp(36px,5vw,64px);padding-top:18px;border-top:1px solid #3a3936;display:flex!important;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:13.5px;color:#aeada6}
+@media(max-width:999px){.about .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.about .ab1{grid-column:1/-1}}
+@media(max-width:640px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band" id="about" aria-labelledby="h-about">
+<div class="wrap">
+<div class="ab1"><h2 id="h-about">关于我</h2>
+<p class="bio">本科修读机械设计，硕士主攻人机交互。能从用户研究和 Figma 原型做到跨端前端实现，也做过智能硬件验证和模型评测。</p>
+<p class="ct"><a href="mailto:zihao.yang1@outlook.com">zihao.yang1@outlook.com</a><br><a href="https://github.com/huoshanhui1230" target="_blank" rel="noopener">github.com/huoshanhui1230</a></p></div>
+<div><h3>教育</h3><ul class="ed">
+<li><b>悉尼大学</b><span class="yr">2025.02 – 2027.05</span><span class="dg">计算机科学硕士，人机交互方向（预计 2027 年 5 月毕业）</span></li>
+<li><b>昆士兰大学</b><span class="yr">2023.07 – 2023.11</span><span class="dg">信息技术研究生，Graduate Certificate 阶段</span></li>
+<li><b>上海师范大学</b><span class="yr">2017.09 – 2021.06</span><span class="dg">机械设计制造及其自动化，工学学士</span></li>
+</ul></div>
+<div><h3>技能</h3><dl class="sk">
+<div><dt>设计与研究</dt><dd>Figma 交互原型、视觉风格与多主题设计、流程与状态规则设计、出声思考测试、认知走查、SUS / UMUX-Lite / SEQ 量表</dd></div>
+<div><dt>开发与验证</dt><dd>Vue 3、TypeScript、uni-app、HTML / CSS / JavaScript、SQLite、Vitest、fast-check、Python、PyTorch、SQL、ESP32、Gemini API、Git 与 CI</dd></div>
+</dl></div>
+</div>
+<div class="wrap foot"><p>© 2026 杨子豪</p><p>页面中的数据取自各项目的报告、测试记录与代码仓库。</p></div>
+</section>
+
+<style>
+#lb{padding:0;border:0;background:var(--bg);color:var(--ink);max-width:min(1100px,94vw);max-height:94vh;overflow:auto}
+#lb::backdrop{background:rgba(12,12,12,.82)}
+#lb figure{padding:16px 16px 14px}
+#lb img{max-height:78vh;width:auto;margin-inline:auto}
+#lb figcaption{margin-top:10px;max-width:60em}
+#lbx{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:14px;cursor:pointer}
+</style>
+<dialog id="lb" aria-label="图片预览"><figure><img id="lbi" src="data:," alt=""><figcaption id="lbc" class="cap"></figcaption></figure><button type="button" id="lbx">关闭</button></dialog>
+
 <script>
-(function() {
-  const W = 1280, H = 800;
-  const BOARDS = [{"key": "cover", "name": "封面｜杨子豪 · 个人项目作品总集", "index": 0}, {"key": "index", "name": "目录｜选择一个项目", "index": 1}, {"key": "xunlu", "name": "训录｜组间单手输入", "index": 2}, {"key": "xunlu_state", "name": "训录｜中断、撤销与恢复", "index": 3}, {"key": "plant", "name": "PlantCare｜R7 方案与双信号提醒", "index": 4}, {"key": "plant_test", "name": "PlantCare｜延迟复测与实机日志", "index": 5}, {"key": "veggie", "name": "蔬菜摄入记录｜从用户卡点到四餐同屏", "index": 6}, {"key": "veggie_feedback", "name": "蔬菜摄入记录｜每日反馈与行动建议", "index": 7}, {"key": "fusion", "name": "图像融合｜红外与可见光模型评估", "index": 8}, {"key": "yiqia", "name": "一起恰｜熟人活动产品方案", "index": 9}, {"key": "yiqia_rules", "name": "一起恰｜成员与计划状态", "index": 10}, {"key": "film", "name": "电影类型与票房｜可视分析", "index": 11}, {"key": "choice", "name": "Make Your Choice｜空间原型与校园地图", "index": 12}, {"key": "muzika", "name": "TheMUZIKA｜响应式前端原型", "index": 13}, {"key": "studies", "name": "补充项目｜算法、数据库与软件工程", "index": 14}, {"key": "planning", "name": "规划案例｜转型验收与成本基线", "index": 15}];
-  const keyToIndex = Object.fromEntries(BOARDS.map(b => [b.key, b.index]));
-  const slots = Array.from(document.querySelectorAll('.slide-slot'));
-  const btnPrev = document.getElementById('btnPrev');
-  const btnNext = document.getElementById('btnNext');
-  const btnIndex = document.getElementById('btnIndex');
-  const btnMode = document.getElementById('btnMode');
-  const counter = document.getElementById('pageCounter');
-  const slideTitle = document.getElementById('slideTitle');
+{
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+const openLb=img=>{
+  lbi.src=img.currentSrc||img.src;lbi.alt=img.alt;
+  const f=img.closest('figure');const c=f&&f.querySelector(':scope>figcaption');
+  lbc.textContent=c?c.textContent:img.alt;
+  try{lb.showModal()}catch(e){lb.setAttribute('open','')}
+};
+document.querySelectorAll('img[data-z]').forEach(img=>{
+  img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label','放大查看：'+img.alt);
+  img.addEventListener('click',()=>openLb(img));
+  img.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(img)}});
+});
+document.getElementById('lbx').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 
-  let current = 0;
-  let scrollMode = false;
-
-  function pad(n) { return String(n).padStart(2, '0'); }
-
-  function scaleAll() {
-    const vw = Math.max(320, window.innerWidth - 28);
-    const vh = Math.max(260, window.innerHeight - 52 - 28);
-    const scale = scrollMode
-      ? Math.min(1, vw / W)
-      : Math.min(1, vw / W, vh / H);
-    const sw = Math.round(W * scale);
-    const sh = Math.round(H * scale);
-    slots.forEach(slot => {
-      slot.style.width = sw + 'px';
-      slot.style.height = sh + 'px';
-      const board = slot.firstElementChild;
-      board.style.transform = `scale(${scale})`;
-    });
-  }
-
-  function show(idx, updateHash = true) {
-    current = Math.max(0, Math.min(BOARDS.length - 1, idx));
-    slots.forEach((s, i) => s.classList.toggle('active', i === current));
-    counter.textContent = `${pad(current + 1)} / ${pad(BOARDS.length)}`;
-    slideTitle.textContent = BOARDS[current].name;
-    btnPrev.disabled = !scrollMode && current === 0;
-    btnNext.disabled = !scrollMode && current === BOARDS.length - 1;
-    if (updateHash) {
-      history.replaceState(null, '', '#' + BOARDS[current].key);
-    }
-    if (scrollMode) {
-      slots[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }
-
-  function goHash() {
-    const k = location.hash.replace(/^#/, '');
-    if (k && k in keyToIndex) {
-      show(keyToIndex[k], false);
-    } else {
-      show(0, false);
-    }
-  }
-
-  document.addEventListener('click', (e) => {
-    const a = e.target.closest('a.internal-link');
-    if (!a) return;
-    const key = a.getAttribute('href').replace(/^#/, '');
-    if (key in keyToIndex) {
-      e.preventDefault();
-      show(keyToIndex[key], true);
-    }
-  });
-
-  btnPrev.addEventListener('click', () => show(current - 1, true));
-  btnNext.addEventListener('click', () => show(current + 1, true));
-  btnIndex.addEventListener('click', () => show(keyToIndex['index'], true));
-  btnMode.addEventListener('click', () => {
-    scrollMode = !scrollMode;
-    document.body.classList.toggle('mode-slide', !scrollMode);
-    btnMode.textContent = scrollMode ? '单页演示' : '长页浏览';
-    btnPrev.disabled = !scrollMode && current === 0;
-    btnNext.disabled = !scrollMode && current === BOARDS.length - 1;
-    scaleAll();
-    if (scrollMode) slots[current].scrollIntoView({ block: 'start' });
-  });
-
-  window.addEventListener('keydown', (e) => {
-    if (scrollMode) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
-      e.preventDefault(); show(current + 1, true);
-    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
-      e.preventDefault(); show(current - 1, true);
-    } else if (e.key === 'Home') {
-      e.preventDefault(); show(0, true);
-    } else if (e.key === 'End') {
-      e.preventDefault(); show(BOARDS.length - 1, true);
-    }
-  });
-
-  window.addEventListener('hashchange', goHash);
-  window.addEventListener('resize', scaleAll);
-
-  scaleAll();
-  goHash();
-})();
+const R=[126.2,101.5,92.7,89.7,87.8,86.7,85.5,84.5,83.8,83.3,82.7,82.3,82,81.1,80.3,80,79.9,79.6,79.2,79,78.9,78.6,78.1,77.4,77.1,76.9,76.3,76,75.9,75.8,75.8,75.3,75.5,75.2,75.2,75.2,74.6,74.6,74.5,74.2,73.3,73.7,73.9,73.3,73.6,73.6,73.3,73.4,73.3,73.4,73.3,73.2,73.6,73.1,73.3,72.8,73,73,72.9,72.8,72.9,72.8,73,72.5,72.9,72.8,72.4,72.8,72.9,72.7,72.4,72.3,72.4,72.6,72.5,72.4,72.4,72.3,72.3,72.7,72.4,72.4,72.1,72.2,72.1,71.9,71.9,72.2,71.8,72.2,71.8,72.2,72.2,72.1,71.9,71.9,71.6,71.7,71.9,71.5,71.9,71.5,71.6,71.5,71.5,71.5,71.4,71.5,71.4,71.6,71.5,71.3,71.8,71.5,71.5,71.3,71.5,71.4,71.3,71.3,71.3,71.1,71.3,71.2,71.3,71.3,71.1,71,71.1,71,71.1,71.3,71,71.1,70.7,70.9,71.1,70.5,70.8,70.8,71,70.8,70.7,70.8,70.7,70.7,70.7,70.7,70.7,70.7,70.3,70.4,70.4,70.5,70.3,70.4,70.4,70.4,70.4,70.4,70.5,70.2,70.1,70.2,70.1,70.2,70.3,70.2,70.1,70.3,70.1,70.2,70.2,70,69.8,69.7,69.6,69.8,69.5,69.5,69.5,69.5,69.3,69.3,69.3,69.3,69.2,69.3,69.3,69,69,69.1,69,68.8,68.8,68.4,68.7,68.9,69,68.5,68.9,68.4,68.6,68.4,68.7,69.1,68.7];
+const rc=document.getElementById('rc');
+const drawR=()=>{
+  const W=rc.clientWidth,H=rc.clientHeight;if(!W||!H)return;
+  const m={l:34,r:12,t:22,b:30};
+  const hrs=(R.length-1)*5/60,lo=35,hi=135;
+  const X=t=>m.l+(W-m.l-m.r)*t/hrs;
+  const Y=v=>H-m.b-(H-m.t-m.b)*(v-lo)/(hi-lo);
+  const base=H-m.b;
+  let d='';R.forEach((v,i)=>{d+=(i?'L':'M')+X(i*5/60).toFixed(1)+' '+Y(v).toFixed(1)});
+  const area=d+'L'+X(hrs).toFixed(1)+' '+base+'L'+m.l+' '+base+'Z';
+  let s='';
+  [60,80,100,120].forEach(v=>{const y=Y(v).toFixed(1);s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-8}" y="${(+y+4.5).toFixed(1)}" text-anchor="end">${v}</text>`});
+  const xt=W<520?[0,8,16]:[0,4,8,12,16];
+  xt.forEach((t,i)=>{s+=`<text x="${X(t).toFixed(1)}" y="${H-8}" text-anchor="${i===0?'start':'middle'}">${t}${i===xt.length-1?' 小时':''}</text>`});
+  const yH=Y(49),yL=Y(44);
+  s+=`<path class="ar" d="${area}"/>`;
+  s+=`<line class="ref" x1="${m.l}" x2="${W-m.r}" y1="${yH.toFixed(1)}" y2="${yH.toFixed(1)}"/><text x="${W-m.r}" y="${(yH-7).toFixed(1)}" text-anchor="end">恢复线 49</text>`;
+  s+=`<line class="ref2" x1="${m.l}" x2="${W-m.r}" y1="${yL.toFixed(1)}" y2="${yL.toFixed(1)}"/><text x="${W-m.r}" y="${(yL+16).toFixed(1)}" text-anchor="end">检查线 44</text>`;
+  s+=`<path class="ln" d="${d}"/>`;
+  const x0=X(0),y0=Y(R[0]),x1=X(hrs),y1=Y(R[R.length-1]);
+  s+=`<circle class="dot" cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="4"/><text class="k" x="${(x0+10).toFixed(1)}" y="${(y0+4.5).toFixed(1)}">首次采样 126.2</text>`;
+  s+=`<circle class="dot" cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="4"/><text class="k" x="${x1.toFixed(1)}" y="${(y1-12).toFixed(1)}" text-anchor="end">68.7</text>`;
+  s+=`<text x="${m.l-8}" y="${m.t-8}" text-anchor="end">R</text>`;
+  rc.innerHTML=s;
+};
+const roR=new ResizeObserver(drawR);roR.observe(rc);
+}
 </script>
 </body>
 </html>
