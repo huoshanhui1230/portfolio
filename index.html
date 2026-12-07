@@ -68,6 +68,7 @@ a.tile:hover .tv,a.tile:focus-visible .tv{transform:translateY(-6px)}
 .intro .ft{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 20px;padding-top:14px;border-top:1px solid #3b3a36;font-size:13.5px;line-height:1.6;color:#b8b7b0}
 .intro .lk{display:flex;flex-wrap:wrap;gap:2px 16px}
 .intro .lk a{color:#f3f2ed}
+.lk .web{display:none}
 .t-xl{grid-area:xl;--c:light-dark(#d6e1ff,#202c4b);--t:light-dark(#11204a,#e6ecff)}
 .t-xl .tv{left:0;right:0;margin-inline:auto;top:30%;width:86%}
 .t-pc{grid-area:pc;--c:#f0e6d7;--t:#1b261e}
@@ -88,7 +89,7 @@ a.t-pc:hover .tv,a.t-fu:hover .tv,a.t-pc:focus-visible .tv,a.t-fu:focus-visible 
 <div class="tile intro">
 <div><h1>杨子豪</h1><p class="en"><b>Zihao Yang</b>人机交互、软件开发与智能系统</p></div>
 <p class="st">从用户在哪一步停下来，到设备什么时候该提醒人，再到如何复核模型结果。这里记录我的设计选择，以及检验它们的过程。</p>
-<div class="ft"><p>悉尼大学计算机科学硕士，人机交互方向<br>预计 2027 年 5 月毕业</p><p class="lk"><a href="mailto:zihao.yang1@outlook.com">zihao.yang1@outlook.com</a><a href="https://github.com/huoshanhui1230" target="_blank" rel="noopener">GitHub ↗</a></p></div>
+<div class="ft"><p>悉尼大学计算机科学硕士，人机交互方向<br>预计 2027 年 5 月毕业</p><p class="lk"><a href="mailto:zihao.yang1@outlook.com">zihao.yang1@outlook.com</a><a href="https://github.com/huoshanhui1230" target="_blank" rel="noopener">GitHub ↗</a><a class="pdf" href="Zihao_Yang_Portfolio.pdf" target="_blank" rel="noopener">PDF 版 ↓</a><a class="web" href="https://huoshanhui1230.github.io/portfolio/">huoshanhui1230.github.io/portfolio</a></p></div>
 </div>
 <a class="tile t-xl" href="#xunlu"><span class="tl"><b>训录</b><small>移动交互与前端开发</small></span><img class="tv" src="img/tile-xunlu.webp" width="1032" height="802" alt="训录的三张手机界面：保存后撤销、Figma 原型与 H5 录入"></a>
 <a class="tile t-pc" href="#plantcare"><span class="tl"><b>PlantCare</b><small>实体交互与智能硬件</small></span><img class="tv" src="img/tile-plantcare.jpg" width="1100" height="673" alt="PlantCare 概念图：书桌上的盆栽旁，照护装置露出笑脸"></a>
@@ -506,6 +507,17 @@ a.t-pc:hover .tv,a.t-fu:hover .tv,a.t-pc:focus-visible .tv,a.t-fu:focus-visible 
 #lb img{max-height:78vh;width:auto;margin-inline:auto}
 #lb figcaption{margin-top:10px;max-width:60em}
 #lbx{position:absolute;top:10px;right:10px;min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:inherit;font-size:14px;cursor:pointer}
+</style>
+<style>
+@media print{
+@page{margin:0}
+html{scroll-padding-top:0}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.nav,#lb,.lk .pdf{display:none!important}
+.lk .web{display:inline}
+.label{position:static!important}
+a.tile .tv{transform:none!important;transition:none!important}
+}
 </style>
 <dialog id="lb" aria-label="图片预览"><figure><img id="lbi" src="data:," alt=""><figcaption id="lbc" class="cap"></figcaption></figure><button type="button" id="lbx">关闭</button></dialog>
 
